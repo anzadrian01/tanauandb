@@ -18,7 +18,7 @@ const CONFIG = Object.freeze({
   // Paste your Tanauan photo folder ID here in the Apps Script editor (the part after /folders/).
   // Do not commit the real ID to a public repo.
   PHOTO_FOLDER_ID: 'REPLACE_WITH_TANAUAN_PHOTO_FOLDER_ID',
-  OFFICE_NAME: 'Business Permit and Licensing Office, Tanauan City',
+  OFFICE_NAME: 'Business Permits and Licensing Office, City Government of Tanauan',
   OFFICE_COPY_EMAIL: '', // optional: office address that gets a copy of each receipt
   MAX_PHOTO_BYTES: 8 * 1024 * 1024
 });
