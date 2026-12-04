@@ -38,4 +38,4 @@ After changing code: Deploy > Manage deployments > edit > New version.
 Use Tanauan City source documents only for revenue codes, zonal values, tax rates, fees, barangay lists, and permit requirements. Confirm current Tanauan documents and transaction-specific checklists before publishing.
 
 ## Still placeholders
-AdSense ID (`ca-pub-REPLACE_WITH_TANAUAN_ADSENSE_ID`, remove ads or use your own), Cloudflare worker/pages names for the AI assistant (`REPLACE_WITH_TANAUAN_WORKER_SUBDOMAIN`, `..._PAGES_DOMAIN`), and the disabled Business Map sources (Previous Inspection, Map Data, Permits CSVs in `field-inspection/index.html`).
+Cloudflare worker/pages names for the AI assistant (`REPLACE_WITH_TANAUAN_WORKER_SUBDOMAIN`, `..._PAGES_DOMAIN`), and the disabled Business Map sources (Previous Inspection, Map Data, Permits CSVs in `field-inspection/index.html`).
