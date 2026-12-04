@@ -67,10 +67,10 @@ function setupHeaders() {
 function formHtml_() {
   const opt = function (a) { return a.map(function (x) { return '<option>' + x + '</option>'; }).join(''); };
   return '<!doctype html><html><head><base target="_top"><meta charset="utf-8"><style>' +
-    ':root{--ink:#102a44;--muted:#5b6b7e;--line:#cfd8e3;--bg:#f4f6fa;--card:#fff;--accent:#1f5fbf}' +
-    '@media(prefers-color-scheme:dark){:root{--ink:#e8eef6;--muted:#9fb0c3;--line:#2c3d52;--bg:#0f1722;--card:#17212f;--accent:#5b9cf0}}' +
+    ':root{--ink:#102a44;--muted:#5b6b7e;--line:#cfd8e3;--bg:#f4f6fa;--card:#fff;--accent:#8f1725}' +
+    '@media(prefers-color-scheme:dark){:root{--ink:#e8eef6;--muted:#9fb0c3;--line:#2c3d52;--bg:#0f1722;--card:#17212f;--accent:#d88a96}}' +
     'body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}' +
-    'form{max-width:760px;margin:0 auto;padding:16px}h1{font-size:20px;margin:4px 0 2px}p.s{color:var(--muted);margin:0 0 14px}' +
+    'form{max-width:760px;margin:0 auto;padding:16px}.brand{display:flex;align-items:center;gap:12px;margin:4px 0 18px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px}.brand img{width:58px;height:58px;object-fit:contain;flex:0 0 auto}.brand h1{font-size:20px;margin:0 0 3px}.brand p.s{color:var(--muted);margin:0;font-size:13px}' +
     'fieldset{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0 0 14px;padding:12px 14px}' +
     'legend{font-weight:600;padding:0 6px}label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}' +
     'input,select,textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}' +
@@ -78,7 +78,7 @@ function formHtml_() {
     'button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 16px system-ui;cursor:pointer}button[disabled]{opacity:.6}' +
     '#msg{margin:12px 0;padding:10px 12px;border-radius:8px;display:none}.ok{background:#e2f6e7;color:#14532d}.er{background:#fde4e4;color:#7f1d1d}' +
     '</style></head><body><form id="f" onsubmit="return go(event)">' +
-    '<h1>Initial Business Assessment</h1><p class="s">' + FORM_CONFIG.OFFICE_NAME + '</p>' +
+    '<header class="brand"><img src="https://raw.githubusercontent.com/anzadrian01/tanauandb/main/logo.webp" alt="Tanauan City logo"><div><h1>Initial Business Assessment</h1><p class="s">City Government of Tanauan, Batangas · ' + FORM_CONFIG.OFFICE_NAME + '</p></div></header>' +
     '<fieldset><legend>Transaction</legend><div class="g">' +
     '<div><label>Transaction Type *</label><select name="transactionType" required><option value="">Select...</option>' + opt(['New','Renewal','Amendment','Retirement','Other']) + '</select></div>' +
     '<div><label>Application Date</label><input type="date" name="applicationDate"></div></div>' +
