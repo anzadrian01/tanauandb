@@ -1,12 +1,12 @@
 {
-  "name": "FIELD INSPECTION map and photo",
-  "short_name": "FIELD INSPECTION",
+  "name": "Tanauan City BPLO Business Map",
+  "short_name": "Tanauan Business Map",
   "description": "Business search and field inspection for Tanauan City",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f9",
-  "theme_color": "#0d47a1",
+  "background_color": "#faf6f6",
+  "theme_color": "#8f1725",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
