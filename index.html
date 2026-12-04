@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b63">
+<title>TanauanDB | Tanauan City BPLO Portal</title>
+<meta name="description" content="Tanauan City Business Permits and Licensing Office public information portal.">
+<link rel="icon" href="/logo.webp">
+<style>
+:root{color-scheme:light;--navy:#123b63;--ink:#19344c;--gold:#c99a43;--paper:#f6f4ef;--muted:#6d7c89;--line:#e4dfd5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:22px max(22px,calc((100vw - 1160px)/2));display:flex;align-items:center;gap:16px}
+header img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.brand small{display:block;color:#d9c08e;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.brand strong{font:500 22px Georgia,serif}
+main{max-width:1160px;margin:auto;padding:58px 22px 80px}
+.eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#9a7231;font-weight:800}
+h1{font:500 clamp(38px,6vw,66px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:12px 0}
+.lead{max-width:680px;color:var(--muted);line-height:1.8;font-size:15px}
+.notice{margin:28px 0 42px;padding:16px 18px;background:#fff;border-left:3px solid var(--gold);font-size:12px;line-height:1.7;color:#586a79}
+h2{font:500 28px Georgia,serif;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);padding:22px;min-height:148px;transition:transform .18s,border-color .18s}
+a.card:hover{transform:translateY(-2px);border-color:#bda16d}
+.card .tag{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#9a7231;font-weight:800}
+.card strong{display:block;font:500 21px Georgia,serif;margin:12px 0 7px}
+.card span:last-child{font-size:11px;line-height:1.6;color:var(--muted)}
+section{margin-top:42px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:760px){main{padding-top:42px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}header{padding:16px 18px}.card{min-height:unset}}
+</style>
+</head>
+<body>
+<header><img src="/logo.webp" alt=""><div class="brand"><small>City Government of Tanauan</small><strong>TanauanDB · BPLO Portal</strong></div></header>
+<main>
+<div class="eyebrow">Business Permits & Licensing Office</div>
+<h1>Information and services,<br>in one place.</h1>
+<p class="lead">Welcome to the Tanauan City BPLO portal. Access public reference information, local procedures, and service guidance through the links below.</p>
+<div class="notice"><strong>Public information portal.</strong> Reference pages are available without signing in. Inspection records, business-owner information, staff accounts, uploads, and management actions remain restricted while secure staff authentication is being configured.</div>
+<section><h2>Public information</h2><div class="grid">
+<a class="card" href="/zonal-values/"><span class="tag">Reference lookup</span><strong>Zonal Values</strong><span>Search available zonal-value reference data.</span></a>
+<a class="card" href="/tax-code/"><span class="tag">Reference lookup</span><strong>Tax Code</strong><span>Browse revenue-code sections and fee references.</span></a>
+<a class="card" href="/procedures/"><span class="tag">Guidance</span><strong>Procedures</strong><span>Review permit and inspection procedures.</span></a>
+<a class="card" href="/faqs/"><span class="tag">Help center</span><strong>Frequently Asked Questions</strong><span>Find answers to common BPLO questions.</span></a>
+<a class="card" href="/ai-assistant/"><span class="tag">Public assistant</span><strong>JhaimsDroid</strong><span>Ask questions about approved reference information.</span></a>
+</div></section>
+<section><h2>Portal workspaces</h2><div class="grid">
+<a class="card" href="/daily-dashboard/"><span class="tag">Staff workspace</span><strong>Daily Inspection</strong><span>Inspection scheduling and daily work interface. Operational data access remains restricted.</span></a>
+<a class="card" href="/head-inspector/"><span class="tag">Staff workspace</span><strong>Head Inspector</strong><span>Assignment workspace. Protected operations are not enabled yet.</span></a>
+<a class="card" href="/field-inspection/"><span class="tag">Staff workspace</span><strong>Field Inspection & Map</strong><span>Field workflow interface. Private records and submissions remain protected.</span></a>
+<a class="card" href="/gas-price-inspection/"><span class="tag">Staff workspace</span><strong>Gas Price Inspection</strong><span>Inspection workspace; backend access is pending secure authorization.</span></a>
+<a class="card" href="/initial-business-assessment/"><span class="tag">Staff workspace</span><strong>Initial Business Assessment</strong><span>Assessment interface; submissions remain disabled until secured.</span></a>
+<a class="card" href="/boss-dashboard/"><span class="tag">Management</span><strong>Management Dashboard</strong><span>Management functions require staff authentication.</span></a>
+</div></section>
+<footer>Tanauan City BPLO Portal · Public information is separated from protected operational services. Information shown in this portal is subject to verification by the City Government of Tanauan.</footer>
+</main>
+</body>
+</html>
