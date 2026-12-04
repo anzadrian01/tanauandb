@@ -23,7 +23,7 @@ const mob=document.createElement("nav");mob.className="bptfo-mobile-nav";mob.inn
 document.body.prepend(shell);document.body.prepend(top);
 const menu=document.createElement("div");
 menu.id="bptfo-menu";menu.className="bptfo-menu";menu.setAttribute("aria-hidden","true");
-menu.innerHTML='<div class="bptfo-menu-panel" role="dialog" aria-label="BPLO Menu"><div class="bptfo-menu-head"><img src="/logo.webp" alt="BPLO"><div><strong>TANAUAN TANAUAN BPLO PORTAL</strong><small>Tanauan City, Batangas</small></div></div><nav aria-label="BPLO modules">'+nav()+'</nav></div>';
+menu.innerHTML='<div class="bptfo-menu-panel" role="dialog" aria-label="BPLO Menu"><div class="bptfo-menu-head"><img src="/logo.webp" alt="BPLO"><div><strong>TANAUAN BPLO PORTAL</strong><small>Tanauan City, Batangas</small></div></div><nav aria-label="BPLO modules">'+nav()+'</nav></div>';
 document.body.append(menu);
 const menuBtn=top.querySelector(".bptfo-menu-btn");
 const closeMenu=()=>{menu.classList.remove("open");menu.setAttribute("aria-hidden","true");menuBtn.setAttribute("aria-expanded","false");document.body.classList.remove("bptfo-menu-open")};
