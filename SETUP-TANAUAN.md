@@ -10,7 +10,7 @@ Overview, Initial Business Assessment Form, Daily, Head, Business Mapping, Busin
 | Gas Price Inspection (`gas-price-inspection/`) | Gas Price workbook, its Apps Script, published CSV |
 | Daily + Head (`daily-dashboard/`, `head-inspector/`) | Daily workbook Apps Script via `/api/daily-api` proxies |
 | Management (`boss-dashboard/`) | Under construction page (old draft kept in `dashboard-draft.html`) |
-| Zonal Values, Tax Code, Procedures | Tanauan-specific verified datasets and pages are not yet ready; do not load or rely on Calamba values or fee schedules.
+| Zonal Values, Tax Code, Procedures | Tanauan-specific verified datasets and pages are not yet ready; do not load or rely on data or fee schedules from another city.
 | FAQ | Tanauan City guidance only; requirements vary by transaction and business type. Refer users to the official e-BPLS portal and Citizen's Charter.
 
 ## Apps Script files (`apps-script/`)
@@ -35,7 +35,7 @@ After changing code: Deploy > Manage deployments > edit > New version.
 - City Hall: (043) 728-9800; J.P. Laurel Highway, Tanauan City, Batangas 4232.
 
 ## Data verification rule
-Do not copy another city's revenue code, zonal values, tax rates, fees, barangay lists, or permit requirements into Tanauan modules. Confirm current Tanauan documents and transaction-specific checklists before publishing.
+Use Tanauan City source documents only for revenue codes, zonal values, tax rates, fees, barangay lists, and permit requirements. Confirm current Tanauan documents and transaction-specific checklists before publishing.
 
 ## Still placeholders
 AdSense ID (`ca-pub-REPLACE_WITH_TANAUAN_ADSENSE_ID`, remove ads or use your own), Cloudflare worker/pages names for the AI assistant (`REPLACE_WITH_TANAUAN_WORKER_SUBDOMAIN`, `..._PAGES_DOMAIN`), and the disabled Business Map sources (Previous Inspection, Map Data, Permits CSVs in `field-inspection/index.html`).
