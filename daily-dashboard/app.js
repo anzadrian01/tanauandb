@@ -1,6 +1,6 @@
 const API = '/api/daily-api';
 const API_TIMEOUT_MS = 30000;
-const DASHBOARD_CACHE_KEY = 'bptfo_daily_dashboard_cache_v1';
+const DASHBOARD_CACHE_KEY = 'tanauan_daily_dashboard_cache_v1';
 const DASHBOARD_CACHE_TTL = 10 * 60 * 1000;
 const state = {
   dashboard: [], inspectors: [], head: [],
