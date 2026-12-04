@@ -28,5 +28,14 @@ After changing code: Deploy > Manage deployments > edit > New version.
 ## Data tab headers
 `Data` must have headers in A-V as in `InitialAssessment.gs`, W blank, X Assigned Inspector, Y Date, Z Map Link, AA Date Inspected. `setupHeaders()` adds W-AA.
 
-## Official Tanauan City reference links\n- City Government: https://tanauancity.gov.ph/\n- e-BPLS: https://eservices.tanauancity.gov.ph/\n- BPLO office page: https://tanauancity.gov.ph/government/departments/bplo\n- City Hall: (043) 728-9800; J.P. Laurel Highway, Tanauan City, Batangas 4232.\n\n## Data verification rule\nDo not copy another city's revenue code, zonal values, tax rates, fees, barangay lists, or permit requirements into Tanauan modules. Confirm current Tanauan documents and transaction-specific checklists before publishing.\n\n## Still placeholders
+## Official Tanauan City reference links
+- City Government: https://tanauancity.gov.ph/
+- e-BPLS: https://eservices.tanauancity.gov.ph/
+- BPLO office page: https://tanauancity.gov.ph/government/departments/bplo
+- City Hall: (043) 728-9800; J.P. Laurel Highway, Tanauan City, Batangas 4232.
+
+## Data verification rule
+Do not copy another city's revenue code, zonal values, tax rates, fees, barangay lists, or permit requirements into Tanauan modules. Confirm current Tanauan documents and transaction-specific checklists before publishing.
+
+## Still placeholders
 AdSense ID (`ca-pub-REPLACE_WITH_TANAUAN_ADSENSE_ID`, remove ads or use your own), Cloudflare worker/pages names for the AI assistant (`REPLACE_WITH_TANAUAN_WORKER_SUBDOMAIN`, `..._PAGES_DOMAIN`), and the disabled Business Map sources (Previous Inspection, Map Data, Permits CSVs in `field-inspection/index.html`).
