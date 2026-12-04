@@ -1,7 +1,7 @@
 export async function onRequestGet(context) {
   const db = context.env.BPTFO_REFERENCE_DB;
   if (!db) {
-    return Response.json({ ok: false, error: "BPTFO_REFERENCE_DB binding is not configured." }, { status: 500 });
+    return Response.json({ ok: false, error: "Tanauan City reference database binding is not configured." }, { status: 500 });
   }
 
   const url = new URL(context.request.url);
