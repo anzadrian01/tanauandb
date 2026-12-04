@@ -12,7 +12,7 @@
 const FORM_CONFIG = Object.freeze({
   SHEET_NAME: 'Data',
   TIME_ZONE: 'Asia/Manila',
-  OFFICE_NAME: 'BPTFO - City Government of Tanauan'
+  OFFICE_NAME: 'BPLO - City Government of Tanauan'
 });
 
 const HEADERS_A_V = ['Timestamp','Transaction Type','Transaction Details','Application Date','Business Account Number','Business Name','Owner Name','Address','Barangay','Contact','Email','Business Lines','Area','Capitalization','Remarks','For Compliance','Subsequent Action','Scheduled Date','Action Details','ID','Assessed By.','Google Maps URL'];
