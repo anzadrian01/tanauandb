@@ -1,12 +1,12 @@
 {
-  "name": "Discover Tanauan",
-  "short_name": "Discover Tanauan",
-  "description": "Business search and field inspection for Tanauan City",
+  "name": "Tanauan City BPLO Gas Price Inspection",
+  "short_name": "Tanauan City BPLO Gas Price Inspection",
+  "description": "Fuel price and station inspections for Tanauan City, Batangas",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f9",
-  "theme_color": "#0d47a1",
+  "background_color": "#faf6f6",
+  "theme_color": "#8f1725",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
