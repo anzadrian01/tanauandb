@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Access Management | BPTFO Portal</title>
+<meta name="theme-color" content="#123b63">
+<link rel="icon" href="/logo.webp">
+<link rel="stylesheet" href="/app-shell.css">
+<style>
+:root{--ink:#17324d;--blue:#123b63;--gold:#c99a43;--paper:#f7f5f0;--white:#fff;--line:#ddd9d0;--muted:#667789;--green:#356b52}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.access-page{min-height:100vh;padding:94px 24px 70px}
+.access-wrap{width:min(1120px,100%);margin:auto}
+.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;margin-bottom:44px}
+.eyebrow{color:#9a7231;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+h1{font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacing:-.035em;margin:10px 0 12px}
+.lead{color:var(--muted);line-height:1.75;font-size:14px;max-width:690px;margin:0}
+.back{color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap;margin-top:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:3px}
+.panel-head{padding:23px 24px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:25px;margin:0 0 6px}.panel-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.form{padding:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}.field.full{grid-column:1/-1}
+label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#40566b;margin-bottom:8px}
+input,select{width:100%;height:46px;border:1px solid #cfcac0;background:#fff;border-radius:3px;padding:0 12px;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus{border-color:#6b91ad;box-shadow:0 0 0 3px rgba(30,91,135,.08)}
+.role-box{background:#f7f5f0;border:1px solid var(--line);padding:17px;margin:0 0 18px}
+.role-box strong{font-size:12px}.role-box p{font-size:11px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.permissions{border-top:1px solid var(--line);padding-top:20px;margin-top:3px}
+.permissions-title{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:13px}
+.permission-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#53697b;line-height:1.4}
+.check input{width:15px;height:15px;margin:1px 0 0;accent-color:var(--blue)}
+.actions{display:flex;gap:10px;margin-top:24px}
+.btn{height:46px;padding:0 17px;border:0;border-radius:3px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:#eeeae1;color:var(--ink)}
+.side{padding:22px}.side h2{font-size:25px;margin:0 0 8px}.side>p{font-size:11px;color:var(--muted);line-height:1.65;margin:0 0 22px}
+.rule{border-top:1px solid var(--line);padding:17px 0}.rule strong{display:block;font-size:11px;margin-bottom:5px}.rule span{font-size:11px;color:var(--muted);line-height:1.55}
+.account-list{margin-top:24px}
+.account-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.account-row strong{display:block;font-size:12px}.account-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.status{font-size:9px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--green)}
+.notice{display:none;margin:0 24px 24px;padding:13px 14px;background:#fbf6e9;border:1px solid #d8c9a8;color:#70551f;font-size:11px;line-height:1.55}
+@media(max-width:850px){.access-page{padding:78px 16px 60px}.topline{display:block}.back{display:inline-block;margin-top:18px}.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:500px){.permission-grid{grid-template-columns:1fr}.actions{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="access-page">
+<div class="access-wrap">
+<header class="topline">
+  <div>
+    <div class="eyebrow">Administrator workspace</div>
+    <h1>Manage portal access.</h1>
+    <p class="lead">Create staff accounts and assign the workspace they should see after signing in. This page is the control point for the future role-based access system.</p>
+  </div>
+  <a class="back" href="/">← Back to portal</a>
+</header>
+
+<div class="layout">
+<section class="panel">
+  <div class="panel-head">
+    <h2>Create an account</h2>
+    <p>One account per staff member. Roles will determine the default tools available to that user.</p>
+  </div>
+  <div id="notice" class="notice">Account creation is not connected to a database yet. The form is ready for the access-control backend.</div>
+  <form class="form" id="access-form">
+    <div class="grid">
+      <div class="field"><label for="name">Full name</label><input id="name" required placeholder="Staff member name"></div>
+      <div class="field"><label for="username">Username</label><input id="username" required autocomplete="off" placeholder="Username"></div>
+      <div class="field"><label for="password">Temporary password</label><input id="password" type="password" required autocomplete="new-password" placeholder="Set temporary password"></div>
+      <div class="field"><label for="role">Role</label>
+        <select id="role" required>
+          <option value="">Select role</option>
+          <option>Administrator</option>
+          <option>Head Inspector</option>
+          <option>Inspector</option>
+          <option>Management</option>
+          <option>Assessment Staff</option>
+          <option>Reference Staff</option>
+        </select>
+      </div>
+      <div class="field full">
+        <div class="role-box"><strong id="role-title">Choose a role</strong><p id="role-description">The selected role can be used as the default permission set. Individual permissions can be adjusted below.</p></div>
+      </div>
+    </div>
+
+    <div class="permissions">
+      <div class="permissions-title">Workspace permissions</div>
+      <div class="permission-grid">
+        <label class="check"><input type="checkbox" value="daily"> Daily Inspection</label>
+        <label class="check"><input type="checkbox" value="head"> Head Inspector</label>
+        <label class="check"><input type="checkbox" value="field"> Field Inspection</label>
+        <label class="check"><input type="checkbox" value="map"> Business Map</label>
+        <label class="check"><input type="checkbox" value="gas"> Gas Price Inspection</label>
+        <label class="check"><input type="checkbox" value="boss"> Management Dashboard</label>
+        <label class="check"><input type="checkbox" value="assessment"> Initial Assessment</label>
+        <label class="check"><input type="checkbox" value="zonal"> Zonal Values</label>
+        <label class="check"><input type="checkbox" value="tax"> Tax Code</label>
+        <label class="check"><input type="checkbox" value="procedures"> Procedures</label>
+        <label class="check"><input type="checkbox" value="faqs"> FAQs</label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit">Create account</button>
+      <button class="btn secondary" type="reset">Clear</button>
+    </div>
+  </form>
+</section>
+
+<aside class="panel side">
+  <h2>Access model</h2>
+  <p>The portal separates identity from the existing applications. The account decides what the user can see; the existing modules continue handling their own work.</p>
+  <div class="rule"><strong>Account</strong><span>Identifies the individual staff member.</span></div>
+  <div class="rule"><strong>Role</strong><span>Provides a starting permission set for the user's responsibilities.</span></div>
+  <div class="rule"><strong>Permissions</strong><span>Controls which portal tabs and workspaces are visible.</span></div>
+  <div class="rule"><strong>Status</strong><span>Accounts can later be activated, suspended, or removed without changing the underlying modules.</span></div>
+
+  <div class="account-list">
+    <div class="eyebrow">Example accounts</div>
+    <div class="account-row"><div><strong>Head Inspector</strong><small>head.inspector</small></div><span class="status">Active</span></div>
+    <div class="account-row"><div><strong>Field Inspector</strong><small>field.inspector</small></div><span class="status">Active</span></div>
+    <div class="account-row"><div><strong>Management</strong><small>management</small></div><span class="status">Active</span></div>
+  </div>
+</aside>
+</div>
+</div>
+</main>
+
+<script>
+const role=document.getElementById("role"), title=document.getElementById("role-title"), desc=document.getElementById("role-description");
+const roleInfo={
+"Administrator":["Full portal access.","Can manage accounts, roles, and permissions."],
+"Head Inspector":["Inspection management workspace.","Daily assignments, head inspector functions, field inspection, and business map."],
+"Inspector":["Field inspection workspace.","Assigned inspection work, field inspection, and business map."],
+"Management":["Management workspace.","Management dashboard, reporting, and business map."],
+"Assessment Staff":["Assessment workspace.","Initial business assessment and relevant references."],
+"Reference Staff":["Reference workspace.","Zonal values, tax code, procedures, and FAQs."]
+};
+role.addEventListener("change",()=>{
+ const v=roleInfo[role.value];
+ title.textContent=v?v[0]:"Choose a role";
+ desc.textContent=v?v[1]:"The selected role can be used as the default permission set. Individual permissions can be adjusted below.";
+});
+document.getElementById("access-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ document.getElementById("notice").style.display="block";
+});
+</script>
+</body>
+</html>

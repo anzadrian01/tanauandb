@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>BUSINESS MAPPING — BPTFO</title>
+<meta content="Record a field inspection with notes, GPS location, and photos." name="description"/>
+<meta content="#0d47a1" name="theme-color"/>
+<link href="icon-192.png" rel="icon" type="image/png"/>
+<link href="icon-192.png" rel="apple-touch-icon"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="https://api.cloudinary.com" rel="preconnect"/>
+<link href="style.css?v=inspector-v15" rel="stylesheet"/>
+<script defer="" src="theme.js"></script>
+<link rel="stylesheet" href="../app-shell.css"><script defer src="../app-shell.js"></script></head>
+<body class="inspection-page" data-faq-page="inspection">
+<a class="skip-link" href="#businessName">Skip to inspection form</a>
+<main class="app">
+<header class="hero">
+<div class="hero-top-bar">
+<a class="home-pill-btn" href="../index.html" title="Back to BPTFO Inspection Homepage">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+<span>BPTFO Home</span>
+</a>
+<span style="font-size:11px;font-weight:700;color:var(--muted);">BPTFO Inspection</span>
+</div>
+
+<button aria-label="Switch to dark mode" aria-pressed="false" class="logo-theme-button" data-theme-toggle="" title="Switch theme" type="button">
+<img alt="Business Permits and Tricycle Franchising Office logo" height="74" src="logo.webp" width="74"/>
+</button>
+<h1>ADD INSPECTION</h1>
+<p>Create a field inspection record</p>
+</header>
+<div aria-live="polite" class="queue-bar" hidden="" id="queueBar" role="status">
+<span id="queueText"></span>
+<button class="btn" id="syncBtn" type="button">Sync now</button>
+</div>
+<section class="form-card">
+<h2 class="form-title">New Inspection Record</h2>
+<label class="label" for="businessName">Business Name <span aria-hidden="true" class="req">*</span></label>
+<input aria-required="true" autocomplete="off" class="field" enterkeyhint="next" id="businessName" required="" type="text"/>
+<label class="label" for="owner">Owner</label>
+<input autocomplete="off" class="field" enterkeyhint="next" id="owner" type="text"/>
+<label class="label" for="inspector">Inspector</label>
+<input autocomplete="name" class="field" enterkeyhint="next" id="inspector" type="text"/>
+<label class="label" for="natureType">Nature / Type</label>
+<input autocomplete="off" class="field" enterkeyhint="next" id="natureType" type="text"/>
+<label class="label" for="address">Address</label>
+<input autocomplete="off" class="field" enterkeyhint="next" id="address" type="text"/>
+<label class="label" for="remarks">Remarks</label>
+<textarea class="textarea" id="remarks"></textarea>
+<div class="row">
+<div>
+<label class="label" for="latitude">Latitude</label>
+<input autocomplete="off" class="field" id="latitude" inputmode="decimal" type="text"/>
+</div>
+<div>
+<label class="label" for="longitude">Longitude</label>
+<input autocomplete="off" class="field" id="longitude" inputmode="decimal" type="text"/>
+</div>
+</div>
+<label class="label" for="mapLink">Map Link</label>
+<input autocomplete="off" class="field" id="mapLink" inputmode="url" type="url"/>
+<label class="label" for="email">Confirmation Email (auto-send receipt on save)</label>
+<input autocomplete="email" class="field" enterkeyhint="done" id="email" inputmode="email" placeholder="owner@example.com (optional — office copy auto-sent)" type="email"/>
+<label class="label" for="cameraBtn">Photos (max 5)</label>
+<input accept="image/*" capture="environment" hidden="" id="cameraInput" type="file"/>
+<input accept="image/*" hidden="" id="photoInput" multiple="" type="file"/>
+<div class="row" style="margin-bottom:10px">
+<button class="btn photo-add" id="cameraBtn" style="margin-bottom:0" type="button">📷 Take Photo</button>
+<button class="btn photo-add" id="addPhotoBtn" style="margin-bottom:0" type="button">🖼️ Upload Picture</button>
+</div>
+<div class="photo-grid" id="photoGrid"></div>
+<div class="form-actions">
+<button class="btn btn-location" id="getLocationBtn" type="button">Get Location</button>
+<a class="btn btn-map" href="index.html" id="openMapBtn">Back to Search / Map</a>
+<button class="btn btn-save" id="saveBtn" type="button">Save Record</button>
+</div>
+<div aria-live="polite" class="status-box" id="statusBox" role="status"></div>
+</section>
+</main>
+<section aria-label="Help Center and Jhaims Café information" class="jc-bottom">
+<div class="jc-footer-shell">
+<div class="jc-main-col"><div class="jc-help-card">
+<div class="jc-help-intro"><small>Help Center</small><h2>Frequently Asked Questions</h2><p>Quick answers about Discover Tanauan.</p></div>
+<div class="jc-faq-area"><div class="jc-faq-list"><details><summary>How do I start a new inspection?</summary><p>Fill in the form, attach any required photos, then review and save the record.</p></details><details><summary>How do I capture GPS coordinates?</summary><p>Tap Get Location and grant browser location permission.</p></details><details><summary>How do I upload inspection photos?</summary><p>Tap Add Photo and select up to five photos. Upload occurs during submission.</p></details><details><summary>What happens if I lose internet access?</summary><p>Pending records can be stored on this device and synchronized when connectivity returns.</p></details><details><summary>Can I edit a submitted inspection?</summary><p>Post-submission corrections depend on the connected record system and may require office assistance.</p></details><details><summary>How do I switch dark mode?</summary><p>Click the Discover Tanauan logo at the top of the page.</p></details></div></div>
+</div>
+
+</div>
+
+<div class="jc-links-col"><nav aria-label="Footer links" class="jc-link-list">
+<a href="../index.html">BPTFO Home</a>
+<a href="index.html">Search</a><a href="inspection.html">Add Inspection</a><a href="privacy.html">Privacy</a>
+<a href="https://jhaimscafe.netlify.app/" rel="noopener noreferrer" target="_blank">Visit Jhaims Café ↗</a>
+<a href="https://www.youtube.com/@jhaimscafe" rel="noopener noreferrer" target="_blank">YouTube</a><a href="https://m.me/JhaimsCafe" rel="noopener noreferrer" target="_blank">Message on Messenger ↗</a><a href="mailto:jhaimscafe@gmail.com?subject=Discover%20Tanauan%20inquiry">Email Jhaims Café ↗</a>
+</nav></div></div><footer class="jc-footer-note"><p><strong>© 2026 Jhaims Café.</strong> Resources are curated links and educational content; not affiliated with any government agency.</p></footer></section>
+<nav aria-label="Main navigation" class="nav">
+<a href="../index.html" title="BPTFO Inspection Home">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+<span>Home</span>
+</a>
+
+<a href="index.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.65" y1="20" y2="16.65"></line></svg>
+<span>Search</span>
+</a>
+<a aria-current="page" class="active" href="inspection.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 11h6"></path><path d="M9 15h6"></path><path d="M9 7h6"></path><rect height="18" rx="2" width="14" x="5" y="3"></rect></svg>
+<span>Add Inspection</span>
+</a>
+</nav>
+<script>
+  (function(){
+    "use strict";
+
+    // The Netlify site must be access-restricted at the platform level. Function calls are not individually authenticated.
+    const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1814XI3pm1_kjrYAcwOsPlTdA4GfUt6_l?usp=sharing";
+    const INPUT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSZHcdW4xMWrzM79MTO9r80g_x00KkFRHBjQqNBlNKnOCwPLcafx6zCq2xKhZo0UyUKeDDMIvKPAMYX/pub?gid=0&single=true&output=csv";
+    const MAX_PHOTOS = 5;
+    const MAX_SIDE = 1280;
+
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbxKWdB9Aeq1fBzwIBMVG1seo_oAD9hQQsmoBcXsbROsEc3YjxcoqOzR1N8sri2y3gBx/exec";
+
+    const $ = id => document.getElementById(id);
+    const businessName = $("businessName"), owner = $("owner"), inspector = $("inspector"),
+          natureType = $("natureType"), address = $("address"), remarks = $("remarks"),
+          latitude = $("latitude"), longitude = $("longitude"), mapLink = $("mapLink"),
+          email = $("email");
+    const getLocationBtn = $("getLocationBtn"), saveBtn = $("saveBtn"), openMapBtn = $("openMapBtn"),
+          statusBox = $("statusBox"), photoInput = $("photoInput"), cameraInput = $("cameraInput"),
+          addPhotoBtn = $("addPhotoBtn"), cameraBtn = $("cameraBtn"),
+          photoGrid = $("photoGrid"), queueBar = $("queueBar"), queueText = $("queueText"), syncBtn = $("syncBtn");
+
+    const DRAFT_FIELDS = { businessName, owner, natureType, address, remarks, latitude, longitude, mapLink, email };
+    const params = new URLSearchParams(window.location.search);
+    const prefilled = ["businessName", "owner", "natureType", "address", "mapLink", "email"].some(k => params.get(k));
+
+    function getEndpoint(){ return ENDPOINT; }
+
+    let photos = []; // { blob, url, remote }
+
+    class NetError extends Error {}
+
+    function setStatus(message, type){
+      statusBox.textContent = message;
+      statusBox.className = "status-box" + (type ? " " + type : "");
+    }
+    function store(key, val){
+      try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) {}
+    }
+    function recall(key){ try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+    /* ---------------- photos ---------------- */
+    async function compressImage(file){
+      let bmp;
+      try {
+        bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+      } catch {
+        bmp = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = URL.createObjectURL(file);
+        });
+      }
+      const w = bmp.width || bmp.naturalWidth;
+      const h = bmp.height || bmp.naturalHeight;
+      const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error("Could not process photo.")), "image/jpeg", 0.7);
+      });
+    }
+
+    function renderPhotos(){
+      photoGrid.innerHTML = "";
+      photos.forEach((p, i) => {
+        const item = document.createElement("div");
+        item.className = "photo-item";
+        const img = document.createElement("img");
+        img.src = p.url;
+        img.alt = "Photo " + (i + 1);
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "photo-remove";
+        rm.textContent = "\u2715";
+        rm.setAttribute("aria-label", "Remove photo " + (i + 1));
+        rm.addEventListener("click", () => {
+          URL.revokeObjectURL(p.url);
+          photos.splice(i, 1);
+          renderPhotos();
+        });
+        item.appendChild(img);
+        item.appendChild(rm);
+        photoGrid.appendChild(item);
+      });
+      const full = photos.length >= MAX_PHOTOS;
+      addPhotoBtn.disabled = full;
+      cameraBtn.disabled = full;
+      addPhotoBtn.textContent = full ? "Limit (" + MAX_PHOTOS + "/" + MAX_PHOTOS + ")" : "🖼️ Upload (" + photos.length + "/" + MAX_PHOTOS + ")";
+      cameraBtn.textContent = full ? "Limit (" + MAX_PHOTOS + "/" + MAX_PHOTOS + ")" : "📷 Camera (" + photos.length + "/" + MAX_PHOTOS + ")";
+    }
+
+    async function handleFiles(fileList){
+      const files = Array.from(fileList || []);
+      const room = MAX_PHOTOS - photos.length;
+      if (files.length > room) setStatus("Only " + MAX_PHOTOS + " photos allowed. Extra photos skipped.", "error");
+      for (const file of files.slice(0, room)) {
+        try {
+          const blob = await compressImage(file);
+          photos.push({ blob, url: URL.createObjectURL(blob), remote: "" });
+          renderPhotos();
+        } catch (e) {
+          console.error(e);
+          setStatus("Could not read one of the photos.", "error");
+        }
+      }
+    }
+
+    async function handlePhotoSelect(){
+      const f = photoInput.files;
+      photoInput.value = "";
+      await handleFiles(f);
+    }
+
+    async function handleCameraSelect(){
+      const f = cameraInput.files;
+      cameraInput.value = "";
+      await handleFiles(f);
+    }
+
+    function clearPhotos(){
+      photos.forEach(p => URL.revokeObjectURL(p.url));
+      photos = [];
+      renderPhotos();
+    }
+
+    /* ---------------- network helpers ---------------- */
+    function blobToBase64(blob){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const s = String(reader.result || "");
+          resolve(s.includes(",") ? s.split(",")[1] : s);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function uploadOne(blob){
+      const filename = "inspection-" + Date.now() + ".jpg";
+      const base64 = await blobToBase64(blob);
+      const activeEndpoint = getEndpoint();
+      let res;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          res = await fetch(activeEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "uploadPhoto",
+              base64: base64,
+              filename: filename,
+              mimeType: blob.type || "image/jpeg",
+              folderId: DRIVE_FOLDER_URL
+            })
+          });
+          break;
+        } catch (netErr) {
+          console.error("Drive upload network error (attempt " + attempt + "):", netErr);
+          if (attempt === 2) throw new NetError("Cannot reach the photo server.");
+          await new Promise(r => setTimeout(r, 1000));
+        }
+      }
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      const uploadedUrl = data.secure_url || data.url;
+      if (res && res.ok && data.ok && uploadedUrl) {
+        return uploadedUrl;
+      }
+      throw new Error("Photo upload failed: " + (data.error || (res ? res.status : "Unknown error")));
+    }
+
+    // Uploads only photos that are not uploaded yet; remembers each URL so a retry never re-uploads.
+    async function uploadPending(list, label){
+      const todo = list.filter(p => !p.remote).length;
+      let done = 0;
+      for (const p of list) {
+        if (p.remote) continue;
+        done++;
+        setStatus((label || "Uploading photo ") + done + " of " + todo + " to Google Drive...", "");
+        p.remote = await uploadOne(p.blob);
+      }
+      return list.map(p => p.remote);
+    }
+
+    async function postRecord(payload){
+      const activeEndpoint = getEndpoint();
+      let response;
+      try {
+        response = await fetch(activeEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        throw new NetError("Cannot reach the server.");
+      }
+      const resultText = await response.text();
+      let result;
+      try { result = JSON.parse(resultText); } catch { throw new Error("Backend did not return valid JSON."); }
+      if (!result.ok) throw new Error(result.error || "Save failed.");
+      return result;
+    }
+
+    function withPhotos(base, urls){
+      const p = Object.assign({}, base);
+      if (urls.length) {
+        p.photoUrls = urls;
+        p.photoLink = urls.join(" | ");
+      }
+      return p;
+    }
+
+    /* ---------------- offline queue (IndexedDB) ---------------- */
+    function qdb(){
+      return new Promise((res, rej) => {
+        const r = indexedDB.open("dc-queue", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("q", { keyPath: "id", autoIncrement: true });
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    function qrun(mode, fn){
+      return qdb().then(db => new Promise((res, rej) => {
+        const tx = db.transaction("q", mode);
+        const req = fn(tx.objectStore("q"));
+        tx.oncomplete = () => res(req && req.result);
+        tx.onerror = () => rej(tx.error);
+      }));
+    }
+    const qAll = () => qrun("readonly", s => s.getAll()).then(r => r || []).catch(() => []);
+    const qAdd = item => qrun("readwrite", s => s.add(item));
+    const qPut = item => qrun("readwrite", s => s.put(item));
+    const qDel = id => qrun("readwrite", s => s.delete(id));
+
+    async function refreshQueueUI(){
+      const items = await qAll();
+      if (!items.length) { queueBar.hidden = true; return items; }
+      const failed = items.filter(i => i.error).length;
+      queueText.textContent = items.length + " record" + (items.length > 1 ? "s" : "") + " waiting to upload" +
+        (failed ? " (" + failed + " need attention: " + (items.find(i => i.error).error) + ")" : "") + ".";
+      queueBar.hidden = false;
+      return items;
+    }
+
+    let flushing = false;
+    async function flushQueue(manual){
+      if (flushing) return;
+      flushing = true;
+      syncBtn.disabled = true;
+      let sent = 0;
+      try {
+        const items = await qAll();
+        for (const it of items) {
+          try {
+            const urls = await uploadPending(it.photos, "Sending saved photo ");
+            await postRecord(withPhotos(it.payload, urls));
+            await qDel(it.id);
+            sent++;
+          } catch (e) {
+            await qPut(it).catch(() => {}); // keeps any photo URLs already uploaded
+            if (e instanceof NetError) {
+              if (manual) setStatus("Still offline. Records stay saved on this device.", "error");
+              break;
+            }
+            it.error = e.message || "Upload failed";
+            await qPut(it).catch(() => {});
+          }
+        }
+      } finally {
+        flushing = false;
+        syncBtn.disabled = false;
+        await refreshQueueUI();
+        if (sent) setStatus(sent + " saved record" + (sent > 1 ? "s" : "") + " uploaded.", "success");
+      }
+    }
+
+    /* ---------------- form helpers ---------------- */
+    function fillFromQuery(){
+      businessName.value = params.get("businessName") || "";
+      owner.value = params.get("owner") || "";
+      natureType.value = params.get("natureType") || "";
+      address.value = params.get("address") || "";
+      mapLink.value = params.get("mapLink") || "";
+      latitude.value = params.get("lat") || "";
+      longitude.value = params.get("lng") || "";
+      email.value = params.get("email") || "";
+      updateMapButton();
+    }
+
+    function updateMapButton(){
+      const link = (mapLink.value || "").trim();
+      let ok = "";
+      try { const u = new URL(link); if (u.protocol === "https:" || u.protocol === "http:") ok = u.href; } catch (e) {}
+      if (ok) {
+        openMapBtn.href = ok;
+        openMapBtn.target = "_blank";
+        openMapBtn.rel = "noopener noreferrer";
+        openMapBtn.textContent = "Open in Google Maps";
+      } else {
+        openMapBtn.href = "index.html";
+        openMapBtn.removeAttribute("target");
+        openMapBtn.removeAttribute("rel");
+        openMapBtn.textContent = "Back to Search / Map";
+      }
+    }
+
+    function saveDraft(){
+      const d = {};
+      Object.keys(DRAFT_FIELDS).forEach(k => { d[k] = DRAFT_FIELDS[k].value; });
+      const empty = Object.values(d).every(v => !v);
+      store("dc-draft-field", empty ? null : JSON.stringify(d));
+    }
+    function restoreDraft(){
+      const raw = recall("dc-draft-field");
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        let any = false;
+        Object.keys(DRAFT_FIELDS).forEach(k => { if (d[k]) { DRAFT_FIELDS[k].value = d[k]; any = true; } });
+        if (any) { setStatus("Restored your unsaved draft.", ""); updateMapButton(); }
+      } catch (e) {}
+    }
+    let draftTimer;
+    function queueDraftSave(){ clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); }
+
+    function buildCoordsMapLink(lat, lng){
+      return "https://www.google.com/maps?q=" + encodeURIComponent(lat + "," + lng);
+    }
+
+    function getLocation(){
+      if (!navigator.geolocation) {
+        setStatus("Geolocation is not supported on this device.", "error");
+        return;
+      }
+      setStatus("Getting current location...", "");
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          latitude.value = lat;
+          longitude.value = lng;
+          mapLink.value = buildCoordsMapLink(lat, lng);
+          updateMapButton();
+          queueDraftSave();
+          const acc = Math.round(position.coords.accuracy);
+          setStatus("Location captured (accurate to about " + acc + " m)." + (acc > 50 ? " Move to an open area and tap Get Location again for a better fix." : ""), "success");
+        },
+        error => {
+          setStatus("Unable to get location. Please allow location access.", "error");
+          console.error(error);
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+
+    function validCoord(v, min, max){
+      if (v === "") return true;
+      const n = Number(v);
+      return isFinite(n) && n >= min && n <= max;
+    }
+
+    function resetAfterSave(){
+      clearPhotos();
+      remarks.value = "";
+      latitude.value = "";
+      longitude.value = "";
+      email.value = "";
+      if (!params.get("mapLink")) mapLink.value = "";
+      updateMapButton();
+      store("dc-draft-field", null);
+    }
+
+    async function saveRecord(){
+      const base = {
+        timestamp: new Date().toISOString(),
+        businessName: businessName.value.trim(),
+        owner: owner.value.trim(),
+        inspector: inspector.value.trim(),
+        natureType: natureType.value.trim() || "Field Inspection",
+        address: address.value.trim(),
+        latitude: latitude.value.trim(),
+        longitude: longitude.value.trim(),
+        mapLink: mapLink.value.trim(),
+        remarks: remarks.value.trim(),
+        email: email.value.trim(),
+        folderId: DRIVE_FOLDER_URL,
+        inputCsvUrl: INPUT_CSV_URL,
+        status: "Pending",
+        source: "Mobile App Entry"
+      };
+
+      if (!base.businessName) {
+        setStatus("Business Name is required.", "error");
+        businessName.focus();
+        return;
+      }
+      if (!validCoord(base.latitude, -90, 90) || !validCoord(base.longitude, -180, 180)) {
+        setStatus("Latitude and longitude must be numbers, for example 14.086000 and 121.149700.", "error");
+        latitude.focus();
+        return;
+      }
+
+      saveBtn.disabled = true;
+      try {
+        const urls = await uploadPending(photos);
+        setStatus("Saving record & sending confirmation email...", "");
+        const finalPayload = withPhotos(base, urls);
+        const res = await postRecord(finalPayload);
+        try {
+          const existing = JSON.parse(localStorage.getItem("dc-local-records") || "[]");
+          existing.unshift(finalPayload);
+          localStorage.setItem("dc-local-records", JSON.stringify(existing.slice(0, 200)));
+        } catch (e) {}
+        const mailMsg = res && res.emailSent
+          ? " Confirmation email sent."
+          : (res && res.emailError ? " (Email warning: " + res.emailError + ")" : "");
+        setStatus("Record saved successfully." + mailMsg, "success");
+        resetAfterSave();
+        flushQueue(false);
+      } catch (error) {
+        console.error(error);
+        if (error instanceof NetError) {
+          try {
+            await qAdd({ payload: base, photos: photos.map(p => ({ blob: p.blob, remote: p.remote || "" })), created: Date.now() });
+            setStatus("No connection. The record is saved on this device and will upload & email when you are back online.", "success");
+            resetAfterSave();
+            refreshQueueUI();
+          } catch (qe) {
+            console.error(qe);
+            setStatus("No connection, and this device could not store the record. Keep this page open and try again.", "error");
+          }
+        } else {
+          setStatus(error.message || "Unable to save record.", "error");
+        }
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    /* ---------------- wire up ---------------- */
+    store("dc-endpoint", null);
+
+    getLocationBtn.addEventListener("click", getLocation);
+    saveBtn.addEventListener("click", saveRecord);
+    addPhotoBtn.addEventListener("click", () => photoInput.click());
+    cameraBtn.addEventListener("click", () => cameraInput.click());
+    photoInput.addEventListener("change", handlePhotoSelect);
+    cameraInput.addEventListener("change", handleCameraSelect);
+    syncBtn.addEventListener("click", () => flushQueue(true));
+    window.addEventListener("online", () => { flushQueue(false); });
+    window.addEventListener("beforeunload", e => { if (photos.length) { e.preventDefault(); e.returnValue = ""; } });
+
+    Object.values(DRAFT_FIELDS).forEach(el => el.addEventListener("input", queueDraftSave));
+    mapLink.addEventListener("input", updateMapButton);
+    inspector.addEventListener("input", () => store("dc-inspector", inspector.value.trim()));
+
+    renderPhotos();
+    fillFromQuery();
+    if (!prefilled) restoreDraft();
+    inspector.value = recall("dc-inspector") || "";
+
+    refreshQueueUI().then(items => { if (items.length && navigator.onLine) flushQueue(false); });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  })();
+  </script>
+<script defer="" src="faq-voice.js?v=15"></script>
+
+</body>
+</html>

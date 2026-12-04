@@ -1,0 +1,1 @@
+Optional Higgsfield Vera voice clips: index-1.mp3 through index-5.mp3; inspection-1.mp3 through inspection-6.mp3; privacy-1.mp3 through privacy-4.mp3. When missing, the site automatically uses built-in device text-to-speech.

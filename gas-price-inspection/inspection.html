@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Discover Tanauan — Add Fuel Inspection</title>
+<meta content="Record a fuel station inspection with Diesel, Gasoline 91, Gasoline 95, Gasoline 97, and Kerosene prices, GPS location, and Google Drive photos." name="description"/>
+<meta content="#0d47a1" name="theme-color"/>
+<link href="icon-192.png" rel="icon" type="image/png"/>
+<link href="icon-192.png" rel="apple-touch-icon"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="style.css?v=inspector-v24" rel="stylesheet"/>
+<script defer="" src="theme.js"></script>
+</head>
+<body class="inspection-page" data-faq-page="inspection">
+<a class="skip-link" href="#businessName">Skip to inspection form</a>
+<main class="app">
+<header class="hero">
+<div class="hero-top-bar">
+<a class="home-pill-btn" href="../index.html" title="Back to BPTFO Inspection Homepage">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+<span>BPTFO Home</span>
+</a>
+<span style="font-size:11px;font-weight:700;color:var(--muted);">BPTFO Inspection</span>
+</div>
+
+<button aria-label="Switch to dark mode" aria-pressed="false" class="logo-theme-button" data-theme-toggle="" title="Switch theme" type="button">
+<img alt="Business Permits and Tricycle Franchising Office logo" height="74" src="logo.webp" width="74"/>
+</button>
+<h1>Discover Tanauan</h1>
+<p>Fuel Price &amp; Field Inspection</p>
+</header>
+<div aria-live="polite" class="queue-bar" hidden="" id="queueBar" role="status">
+<span id="queueText"></span>
+<button class="btn" id="syncBtn" type="button">Sync now</button>
+</div>
+<section class="form-card">
+<h2 class="form-title">New Fuel &amp; Station Inspection</h2>
+
+<label class="label" for="businessName">Station / Business Name <span aria-hidden="true" class="req">*</span></label>
+<input aria-required="true" autocomplete="off" class="field" enterkeyhint="next" id="businessName" placeholder="e.g., Petron Tanauan Crossing" required="" type="text"/>
+
+<label class="label" for="owner">Brand / Owner</label>
+<input autocomplete="off" class="field" enterkeyhint="next" id="owner" placeholder="e.g., Petron / Shell / Caltex" type="text"/>
+
+<label class="label" for="inspector">Inspector</label>
+<input autocomplete="name" class="field" enterkeyhint="next" id="inspector" type="text"/>
+
+<label class="label" for="confirmEmail">Confirmation Email (sends inspection receipt after save)</label>
+<input autocomplete="email" class="field" enterkeyhint="next" id="confirmEmail" inputmode="email" placeholder="e.g., station.owner@gmail.com (separate multiple with commas)" type="email"/>
+
+<label class="label">Comparative Fuel Prices (₱ per Liter — Price Before vs. Actual / After Price)</label>
+<table class="fuel-comp-table" aria-label="Comparative Fuel Prices">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Price Before (₱)</th>
+      <th>Actual / After (₱)</th>
+      <th>Diff (±)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Diesel</strong></td>
+      <td><input autocomplete="off" class="field" id="fuelDieselBefore" inputmode="decimal" placeholder="Before" type="text" aria-label="Diesel Price Before"/></td>
+      <td><input autocomplete="off" class="field" id="fuelDiesel" inputmode="decimal" placeholder="After / Now" type="text" aria-label="Diesel Actual Price"/></td>
+      <td class="live-diff same" id="diffDiesel">—</td>
+    </tr>
+    <tr>
+      <td><strong>Gasoline 91</strong></td>
+      <td><input autocomplete="off" class="field" id="fuelGas91Before" inputmode="decimal" placeholder="Before" type="text" aria-label="Gasoline 91 Price Before"/></td>
+      <td><input autocomplete="off" class="field" id="fuelGas91" inputmode="decimal" placeholder="After / Now" type="text" aria-label="Gasoline 91 Actual Price"/></td>
+      <td class="live-diff same" id="diffGas91">—</td>
+    </tr>
+    <tr>
+      <td><strong>Gasoline 95</strong></td>
+      <td><input autocomplete="off" class="field" id="fuelGas95Before" inputmode="decimal" placeholder="Before" type="text" aria-label="Gasoline 95 Price Before"/></td>
+      <td><input autocomplete="off" class="field" id="fuelGas95" inputmode="decimal" placeholder="After / Now" type="text" aria-label="Gasoline 95 Actual Price"/></td>
+      <td class="live-diff same" id="diffGas95">—</td>
+    </tr>
+    <tr>
+      <td><strong>Gasoline 97</strong></td>
+      <td><input autocomplete="off" class="field" id="fuelGas97Before" inputmode="decimal" placeholder="Before" type="text" aria-label="Gasoline 97 Price Before"/></td>
+      <td><input autocomplete="off" class="field" id="fuelGas97" inputmode="decimal" placeholder="After / Now" type="text" aria-label="Gasoline 97 Actual Price"/></td>
+      <td class="live-diff same" id="diffGas97">—</td>
+    </tr>
+    <tr>
+      <td><strong>Kerosene</strong></td>
+      <td><input autocomplete="off" class="field" id="fuelKeroseneBefore" inputmode="decimal" placeholder="Before" type="text" aria-label="Kerosene Price Before"/></td>
+      <td><input autocomplete="off" class="field" id="fuelKerosene" inputmode="decimal" placeholder="After / Now" type="text" aria-label="Kerosene Actual Price"/></td>
+      <td class="live-diff same" id="diffKerosene">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<label class="label" for="natureType">Category / Fuel Summary (auto-fills from prices if left blank)</label>
+<input autocomplete="off" class="field" enterkeyhint="next" id="natureType" placeholder="Diesel, Gasoline 91, Gasoline 95, Gasoline 97, Kerosene" type="text"/>
+
+<label class="label" for="address">Address / Barangay</label>
+<input autocomplete="off" class="field" enterkeyhint="next" id="address" type="text"/>
+
+<label class="label" for="remarks">Remarks</label>
+<textarea class="textarea" id="remarks"></textarea>
+
+<div class="row">
+  <div>
+    <label class="label" for="latitude">Latitude</label>
+    <input autocomplete="off" class="field" id="latitude" inputmode="decimal" type="text"/>
+  </div>
+  <div>
+    <label class="label" for="longitude">Longitude</label>
+    <input autocomplete="off" class="field" id="longitude" inputmode="decimal" type="text"/>
+  </div>
+</div>
+
+<div id="locPickerWrap" hidden="" style="margin:4px 0 12px">
+  <div id="locPickerMap" style="height:240px;border-radius:12px;border:1px solid var(--line);background:#e9eef6"></div>
+  <small style="display:block;margin-top:4px;font-size:12px;color:var(--muted)">Tap anywhere on the map or drag the pin to set exact coordinates.</small>
+</div>
+<label class="label" for="mapLink">Map Link (or paste a Google Maps link to auto-extract coordinates)</label>
+<input autocomplete="off" class="field" id="mapLink" inputmode="url" type="url"/>
+
+<span class="label">Photos (max 5 — uploaded to Google Drive)</span>
+<a class="drive-badge" id="driveFolderLink" href="https://drive.google.com/drive/folders/1814XI3pm1_kjrYAcwOsPlTdA4GfUt6_l?usp=sharing" rel="noopener noreferrer" target="_blank">Open Shared Google Drive Photo Folder ↗</a>
+<input accept="image/*" capture="environment" class="visually-hidden-file" id="cameraInput" type="file"/>
+<input accept="image/*" class="visually-hidden-file" id="photoInput" multiple="" type="file"/>
+<div class="photo-actions-row">
+  <label class="btn photo-add btn-camera" for="cameraInput" id="takePhotoBtn" role="button" tabindex="0">📷 Take Photo (Camera)</label>
+  <label class="btn photo-add" for="photoInput" id="addPhotoBtn" role="button" tabindex="0">🖼️ Upload Photo (0/5)</label>
+</div>
+<div class="photo-grid" id="photoGrid"></div>
+
+<input id="endpointInput" type="hidden" value="https://script.google.com/macros/s/AKfycbzmpPqNbZBwfjtT6hi-hoCVsOhRZHDfAlv-P6bUtSvnMIZDN26OFVRtlPB5qO5oaSoQ/exec"/>
+
+<div class="form-actions">
+  <button class="btn btn-location" id="getLocationBtn" type="button">Get Location</button>
+  <a class="btn btn-map" href="index.html" id="openMapBtn">Back to Search / Map</a>
+  <button class="btn btn-save" id="saveBtn" type="button">Save Record</button>
+</div>
+<div aria-live="polite" class="status-box" id="statusBox" role="status"></div>
+</section>
+</main>
+
+<section aria-label="Help Center and Jhaims Café information" class="jc-bottom">
+<div class="jc-footer-shell">
+<div class="jc-main-col"><div class="jc-help-card">
+<div class="jc-help-intro"><small>Help Center</small><h2>Frequently Asked Questions</h2><p>Quick answers about Discover Tanauan.</p></div>
+<div class="jc-faq-area"><div class="jc-faq-list"><details><summary>How do I start a new inspection?</summary><p>Fill in the station details and fuel prices (Diesel, Gasoline 91, Gasoline 95, Gasoline 97, and Kerosene), attach photos, and save the record.</p></details><details><summary>How do I capture GPS coordinates?</summary><p>Tap Get Location and grant browser location permission.</p></details><details><summary>How do I upload inspection photos?</summary><p>Tap Add Photo and select up to five photos. They are compressed and uploaded to the shared Google Drive folder during submission.</p></details><details><summary>What happens if I lose internet access?</summary><p>Pending records and photos are stored on this device and synchronized when connectivity returns.</p></details><details><summary>Can I edit a submitted inspection?</summary><p>Post-submission corrections can be made directly in the connected Google Sheet.</p></details><details><summary>How do I switch dark mode?</summary><p>Click the Discover Tanauan logo at the top of the page.</p></details></div></div>
+</div>
+</div>
+<div class="jc-links-col"><nav aria-label="Footer links" class="jc-link-list">
+<a href="../index.html">BPTFO Home</a>
+<a href="index.html">Search</a><a href="inspection.html">Add Inspection</a><a href="privacy.html">Privacy</a>
+<a href="https://drive.google.com/drive/folders/1814XI3pm1_kjrYAcwOsPlTdA4GfUt6_l?usp=sharing" rel="noopener noreferrer" target="_blank">Photo Drive Folder ↗</a>
+<a href="https://jhaimscafe.netlify.app/" rel="noopener noreferrer" target="_blank">Visit Jhaims Café ↗</a>
+<a href="https://www.youtube.com/@jhaimscafe" rel="noopener noreferrer" target="_blank">YouTube</a><a href="https://m.me/JhaimsCafe" rel="noopener noreferrer" target="_blank">Message on Messenger ↗</a><a href="mailto:jhaimscafe@gmail.com?subject=Discover%20Tanauan%20inquiry">Email Jhaims Café ↗</a>
+</nav></div></div><footer class="jc-footer-note"><p><strong>© 2026 Jhaims Café.</strong> Resources are curated links and educational content; not affiliated with any government agency.</p></footer></section>
+
+<nav aria-label="Main navigation" class="nav">
+<a href="../index.html" title="BPTFO Inspection Home">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+<span>Home</span>
+</a>
+
+<a href="index.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.65" y1="20" y2="16.65"></line></svg>
+<span>Search</span>
+</a>
+<a aria-current="page" class="active" href="inspection.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 11h6"></path><path d="M9 15h6"></path><path d="M9 7h6"></path><rect height="18" rx="2" width="14" x="5" y="3"></rect></svg>
+<span>Add Inspection</span>
+</a>
+</nav>
+
+<script>
+  (function(){
+    "use strict";
+    const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1814XI3pm1_kjrYAcwOsPlTdA4GfUt6_l?usp=sharing";
+    const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzmpPqNbZBwfjtT6hi-hoCVsOhRZHDfAlv-P6bUtSvnMIZDN26OFVRtlPB5qO5oaSoQ/exec";
+    const MAX_PHOTOS = 5;
+    const MAX_SIDE = 1280;
+
+    const $ = id => document.getElementById(id);
+    const businessName = $("businessName"), owner = $("owner"), inspector = $("inspector"), confirmEmail = $("confirmEmail"),
+          natureType = $("natureType"), address = $("address"), remarks = $("remarks"),
+          latitude = $("latitude"), longitude = $("longitude"), mapLink = $("mapLink"),
+          fuelDieselBefore = $("fuelDieselBefore"), fuelDiesel = $("fuelDiesel"),
+          fuelGas91Before = $("fuelGas91Before"), fuelGas91 = $("fuelGas91"),
+          fuelGas95Before = $("fuelGas95Before"), fuelGas95 = $("fuelGas95"),
+          fuelGas97Before = $("fuelGas97Before"), fuelGas97 = $("fuelGas97"),
+          fuelKeroseneBefore = $("fuelKeroseneBefore"), fuelKerosene = $("fuelKerosene"),
+          endpointInput = $("endpointInput");
+    const getLocationBtn = $("getLocationBtn"), saveBtn = $("saveBtn"), openMapBtn = $("openMapBtn"),
+          statusBox = $("statusBox"), cameraInput = $("cameraInput"), takePhotoBtn = $("takePhotoBtn"), photoInput = $("photoInput"), addPhotoBtn = $("addPhotoBtn"),
+          photoGrid = $("photoGrid"), queueBar = $("queueBar"), queueText = $("queueText"), syncBtn = $("syncBtn");
+
+    const DRAFT_FIELDS = {
+      businessName, owner, confirmEmail, natureType, address, remarks, latitude, longitude, mapLink,
+      fuelDieselBefore, fuelDiesel, fuelGas91Before, fuelGas91,
+      fuelGas95Before, fuelGas95, fuelGas97Before, fuelGas97,
+      fuelKeroseneBefore, fuelKerosene
+    };
+    const params = new URLSearchParams(window.location.search);
+    const prefilled = ["businessName", "owner", "natureType", "address", "mapLink", "diesel", "gas91", "gas95", "gas97", "kerosene"].some(k => params.get(k));
+
+    let photos = []; // { blob, url, remote }
+
+    class NetError extends Error {}
+
+    function getEndpoint(){
+      return DEFAULT_ENDPOINT;
+    }
+    function extractFolderId(url){
+      const m = String(url || "").match(/\/folders\/([a-zA-Z0-9_-]{15,})/);
+      return m ? m[1] : "";
+    }
+    function setStatus(message, type){
+      statusBox.textContent = message;
+      statusBox.className = "status-box" + (type ? " " + type : "");
+    }
+    function store(key, val){
+      try { if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) {}
+    }
+    function recall(key){ try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+    /* ---------------- photos (with FileReader fallback for all mobile browsers) ---------------- */
+    async function loadImgElement(file){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function compressImage(file){
+      let bmp;
+      try {
+        if (window.createImageBitmap) {
+          bmp = await createImageBitmap(file);
+        } else {
+          bmp = await loadImgElement(file);
+        }
+      } catch (e) {
+        bmp = await loadImgElement(file);
+      }
+      const w = bmp.width || bmp.naturalWidth || 800;
+      const h = bmp.height || bmp.naturalHeight || 600;
+      const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      return new Promise((resolve, reject) => {
+        if (canvas.toBlob) {
+          canvas.toBlob(b => b ? resolve(b) : reject(new Error("Could not process photo.")), "image/jpeg", 0.72);
+        } else {
+          try {
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            const byteString = atob(dataUrl.split(",")[1]);
+            const ab = new ArrayBuffer(byteString.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+            resolve(new Blob([ab], { type: "image/jpeg" }));
+          } catch (err) {
+            reject(err);
+          }
+        }
+      });
+    }
+
+    function blobToBase64(blob){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(String(reader.result || ""));
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function renderPhotos(){
+      photoGrid.innerHTML = "";
+      photos.forEach((p, i) => {
+        const item = document.createElement("div");
+        item.className = "photo-item";
+        const img = document.createElement("img");
+        img.src = p.url;
+        img.alt = "Photo " + (i + 1);
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "photo-remove";
+        rm.textContent = "✕";
+        rm.setAttribute("aria-label", "Remove photo " + (i + 1));
+        rm.addEventListener("click", () => {
+          URL.revokeObjectURL(p.url);
+          photos.splice(i, 1);
+          renderPhotos();
+        });
+        item.appendChild(img);
+        item.appendChild(rm);
+        photoGrid.appendChild(item);
+      });
+      const full = photos.length >= MAX_PHOTOS;
+      photoInput.disabled = full;
+      if (cameraInput) cameraInput.disabled = full;
+      addPhotoBtn.classList.toggle("is-disabled", full);
+      if (takePhotoBtn) takePhotoBtn.classList.toggle("is-disabled", full);
+      addPhotoBtn.textContent = full ? "Limit reached (5/5)" : "🖼️ Upload Photo (" + photos.length + "/" + MAX_PHOTOS + ")";
+      if (takePhotoBtn) takePhotoBtn.textContent = full ? "Limit reached (5/5)" : "📷 Take Photo (" + photos.length + "/" + MAX_PHOTOS + ")";
+    }
+
+    async function handlePhotoSelect(e){
+      const inputEl = (e && e.target && e.target.files) ? e.target : photoInput;
+      const files = Array.from(inputEl.files || []);
+      inputEl.value = "";
+      if (!files.length) return;
+      const room = MAX_PHOTOS - photos.length;
+      if (files.length > room) setStatus("Only " + MAX_PHOTOS + " photos allowed. Extra photos skipped.", "error");
+      setStatus("Processing photo(s)...", "");
+      let added = 0;
+      for (const file of files.slice(0, room)) {
+        try {
+          const blob = await compressImage(file);
+          photos.push({ blob, url: URL.createObjectURL(blob), remote: "" });
+          added++;
+          renderPhotos();
+        } catch (e) {
+          console.error(e);
+          setStatus("Could not read one of the photos. Try a standard JPG or PNG image.", "error");
+        }
+      }
+      if (added > 0) {
+        setStatus(added + " photo" + (added > 1 ? "s" : "") + " ready (" + photos.length + "/" + MAX_PHOTOS + ").", "success");
+      }
+    }
+
+    function clearPhotos(){
+      photos.forEach(p => URL.revokeObjectURL(p.url));
+      photos = [];
+      renderPhotos();
+    }
+
+    async function uploadOne(blob, idx){
+      const base64 = await blobToBase64(blob);
+      const payload = {
+        action: "uploadPhoto",
+        filename: "fuel-inspection-" + Date.now() + "-" + (idx + 1) + ".jpg",
+        mimeType: "image/jpeg",
+        base64: base64,
+        folderId: extractFolderId(DRIVE_FOLDER_URL)
+      };
+      let res;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          res = await fetch(getEndpoint(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          break;
+        } catch (netErr) {
+          if (attempt === 2) throw new NetError("Cannot reach the Google Drive upload endpoint.");
+          await new Promise(r => setTimeout(r, 1000));
+        }
+      }
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok || (!data.url && !data.secure_url)) {
+        throw new Error("Google Drive photo upload failed: " + (data.error || res.status));
+      }
+      return data.url || data.secure_url;
+    }
+
+    async function uploadPending(list, label){
+      const todo = list.filter(p => !p.remote).length;
+      let done = 0;
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        if (p.remote) continue;
+        done++;
+        setStatus((label || "Uploading photo to Google Drive ") + done + " of " + todo + "...", "");
+        p.remote = await uploadOne(p.blob, i);
+      }
+      return list.map(p => p.remote);
+    }
+
+    async function postRecord(payload){
+      let response;
+      try {
+        response = await fetch(getEndpoint(), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        throw new NetError("Cannot reach the Google Sheet server.");
+      }
+      const resultText = await response.text();
+      let result;
+      try { result = JSON.parse(resultText); } catch { throw new Error("Backend did not return valid JSON. Check your Apps Script Web App URL."); }
+      if (!result.ok) throw new Error(result.error || "Save failed.");
+      return result;
+    }
+
+    function withPhotos(base, urls){
+      const p = Object.assign({}, base);
+      if (urls.length) {
+        p.photoLink = urls.join(" | ");
+        p.remarks = (p.remarks ? p.remarks + "\n" : "") + "Photos: " + urls.join(" | ");
+      }
+      return p;
+    }
+
+    /* ---------------- offline queue ---------------- */
+    function qdb(){
+      return new Promise((res, rej) => {
+        const r = indexedDB.open("dc-queue-fuel-v1", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("q", { keyPath: "id", autoIncrement: true });
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    function qrun(mode, fn){
+      return qdb().then(db => new Promise((res, rej) => {
+        const tx = db.transaction("q", mode);
+        const req = fn(tx.objectStore("q"));
+        tx.oncomplete = () => res(req && req.result);
+        tx.onerror = () => rej(tx.error);
+      }));
+    }
+    const qAll = () => qrun("readonly", s => s.getAll()).then(r => r || []).catch(() => []);
+    const qAdd = item => qrun("readwrite", s => s.add(item));
+    const qPut = item => qrun("readwrite", s => s.put(item));
+    const qDel = id => qrun("readwrite", s => s.delete(id));
+
+    async function refreshQueueUI(){
+      const items = await qAll();
+      if (!items.length) { queueBar.hidden = true; return items; }
+      const failed = items.filter(i => i.error).length;
+      queueText.textContent = items.length + " record" + (items.length > 1 ? "s" : "") + " waiting to upload" +
+        (failed ? " (" + failed + " need attention: " + (items.find(i => i.error).error) + ")" : "") + ".";
+      queueBar.hidden = false;
+      return items;
+    }
+
+    let flushing = false;
+    async function flushQueue(manual){
+      if (flushing) return;
+      flushing = true;
+      syncBtn.disabled = true;
+      let sent = 0;
+      try {
+        const items = await qAll();
+        for (const it of items) {
+          try {
+            const urls = await uploadPending(it.photos, "Uploading saved photo to Drive ");
+            await postRecord(withPhotos(it.payload, urls));
+            await qDel(it.id);
+            sent++;
+          } catch (e) {
+            await qPut(it).catch(() => {});
+            if (e instanceof NetError) {
+              if (manual) setStatus("Still offline. Records stay saved on this device.", "error");
+              break;
+            }
+            it.error = e.message || "Upload failed";
+            await qPut(it).catch(() => {});
+          }
+        }
+      } finally {
+        flushing = false;
+        syncBtn.disabled = false;
+        await refreshQueueUI();
+        if (sent) setStatus(sent + " saved record" + (sent > 1 ? "s" : "") + " uploaded.", "success");
+      }
+    }
+
+    /* ---------------- form & geolocation helpers ---------------- */
+    function fillFromQuery(){
+      businessName.value = params.get("businessName") || "";
+      owner.value = params.get("owner") || "";
+      if (confirmEmail) confirmEmail.value = params.get("email") || "";
+      natureType.value = params.get("natureType") || "";
+      address.value = params.get("address") || "";
+      mapLink.value = params.get("mapLink") || "";
+      latitude.value = params.get("lat") || "";
+      longitude.value = params.get("lng") || "";
+      // Strictly separate Price Before and Actual/After Price:
+      // If a station already had a recorded Actual price and no Before price is explicitly passed,
+      // move the old Actual price to "Price Before" and leave "Actual / After" blank for the new reading!
+      const setPair = (befInput, curInput, befKey, curKey) => {
+        const bVal = params.get(befKey) || "";
+        const cVal = params.get(curKey) || "";
+        if (bVal && cVal) {
+          befInput.value = bVal;
+          curInput.value = cVal;
+        } else if (cVal && !bVal) {
+          befInput.value = cVal;
+          curInput.value = "";
+        } else {
+          befInput.value = bVal;
+          curInput.value = "";
+        }
+      };
+      setPair(fuelDieselBefore, fuelDiesel, "dieselBefore", "diesel");
+      setPair(fuelGas91Before, fuelGas91, "gas91Before", "gas91");
+      setPair(fuelGas95Before, fuelGas95, "gas95Before", "gas95");
+      setPair(fuelGas97Before, fuelGas97, "gas97Before", "gas97");
+      setPair(fuelKeroseneBefore, fuelKerosene, "keroseneBefore", "kerosene");
+      updateLiveDiffs();
+      updateMapButton();
+    }
+
+        function updateLiveDiffs(){
+      const pairs = [
+        [fuelDieselBefore, fuelDiesel, $("diffDiesel")],
+        [fuelGas91Before, fuelGas91, $("diffGas91")],
+        [fuelGas95Before, fuelGas95, $("diffGas95")],
+        [fuelGas97Before, fuelGas97, $("diffGas97")],
+        [fuelKeroseneBefore, fuelKerosene, $("diffKerosene")]
+      ];
+      pairs.forEach(([bEl, cEl, dEl]) => {
+        if (!bEl || !cEl || !dEl) return;
+        const b = parseFloat(bEl.value.trim());
+        const c = parseFloat(cEl.value.trim());
+        if (!isNaN(b) && !isNaN(c)) {
+          const diff = c - b;
+          const sign = diff > 0 ? "+" : "";
+          dEl.textContent = sign + diff.toFixed(2);
+          dEl.className = "live-diff " + (diff < 0 ? "down" : (diff > 0 ? "up" : "same"));
+        } else {
+          dEl.textContent = "—";
+          dEl.className = "live-diff same";
+        }
+      });
+    }
+
+    function updateMapButton(){
+      const link = (mapLink.value || "").trim();
+      let ok = "";
+      try { const u = new URL(link); if (u.protocol === "https:" || u.protocol === "http:") ok = u.href; } catch (e) {}
+      if (ok) {
+        openMapBtn.href = ok;
+        openMapBtn.target = "_blank";
+        openMapBtn.rel = "noopener noreferrer";
+        openMapBtn.textContent = "Open in Google Maps";
+      } else {
+        openMapBtn.href = "index.html";
+        openMapBtn.removeAttribute("target");
+        openMapBtn.removeAttribute("rel");
+        openMapBtn.textContent = "Back to Search / Map";
+      }
+    }
+
+    function saveDraft(){
+      const d = {};
+      Object.keys(DRAFT_FIELDS).forEach(k => { d[k] = DRAFT_FIELDS[k].value; });
+      const empty = Object.values(d).every(v => !v);
+      store("dc-draft-gas", empty ? null : JSON.stringify(d));
+    }
+    function restoreDraft(){
+      const raw = recall("dc-draft-gas");
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        let any = false;
+        Object.keys(DRAFT_FIELDS).forEach(k => { if (d[k]) { DRAFT_FIELDS[k].value = d[k]; any = true; } });
+        if (any) { setStatus("Restored your unsaved draft.", ""); updateLiveDiffs(); updateMapButton(); }
+      } catch (e) {}
+    }
+    let draftTimer;
+    function queueDraftSave(){ clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); }
+
+    function buildCoordsMapLink(lat, lng){
+      return "https://www.google.com/maps?q=" + encodeURIComponent(lat + "," + lng);
+    }
+
+    let pickerMap = null, pickerMarker = null, leafletLoading = null;
+    function ensureLeaflet(){
+      if (window.L) return Promise.resolve();
+      if (leafletLoading) return leafletLoading;
+      leafletLoading = new Promise((resolve, reject) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+        document.head.appendChild(css);
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+        s.onload = resolve;
+        s.onerror = () => { leafletLoading = null; reject(new Error("map")); };
+        document.head.appendChild(s);
+      });
+      return leafletLoading;
+    }
+
+    function setCoordsManual(latNum, lngNum, sourceLabel){
+      const lat = Number(latNum).toFixed(6);
+      const lng = Number(lngNum).toFixed(6);
+      latitude.value = lat;
+      longitude.value = lng;
+      mapLink.value = buildCoordsMapLink(lat, lng);
+      updateMapButton();
+      queueDraftSave();
+      setStatus((sourceLabel || "Location set") + ": " + lat + ", " + lng, "success");
+      showMapPicker(Number(lat), Number(lng));
+    }
+
+    function showMapPicker(latNum, lngNum){
+      const wrap = $("locPickerWrap");
+      if (!wrap) return;
+      wrap.hidden = false;
+      const startLat = isFinite(latNum) && latNum ? latNum : ( parseFloat(latitude.value) || 14.0860 );
+      const startLng = isFinite(lngNum) && lngNum ? lngNum : ( parseFloat(longitude.value) || 121.1497 );
+      ensureLeaflet().then(() => {
+        if (!pickerMap) {
+          pickerMap = L.map("locPickerMap").setView([startLat, startLng], 15);
+          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap"
+          }).addTo(pickerMap);
+          pickerMarker = L.marker([startLat, startLng], { draggable: true }).addTo(pickerMap);
+          pickerMarker.on("dragend", () => {
+            const p = pickerMarker.getLatLng();
+            setCoordsManual(p.lat, p.lng, "Pin moved");
+          });
+          pickerMap.on("click", e => {
+            pickerMarker.setLatLng(e.latlng);
+            setCoordsManual(e.latlng.lat, e.latlng.lng, "Map pin tapped");
+          });
+        } else {
+          pickerMap.setView([startLat, startLng], 16);
+          pickerMarker.setLatLng([startLat, startLng]);
+        }
+        setTimeout(() => pickerMap.invalidateSize(), 120);
+      }).catch(() => {});
+    }
+
+    function applyPosition(position){
+      const lat = position.coords.latitude.toFixed(6);
+      const lng = position.coords.longitude.toFixed(6);
+      latitude.value = lat;
+      longitude.value = lng;
+      mapLink.value = buildCoordsMapLink(lat, lng);
+      updateMapButton();
+      queueDraftSave();
+      const acc = Math.round(position.coords.accuracy || 0);
+      setStatus("GPS Location captured: " + lat + ", " + lng + (acc ? " (±" + acc + " m)." : "."), "success");
+      showMapPicker(Number(lat), Number(lng));
+    }
+
+    function getLocation(){
+      showMapPicker(parseFloat(latitude.value) || 14.0860, parseFloat(longitude.value) || 121.1497);
+      if (!navigator.geolocation) {
+        setStatus("Browser GPS unavailable. Tap anywhere on the map above to set the station pin.", "error");
+        return;
+      }
+      getLocationBtn.disabled = true;
+      setStatus("Getting GPS location (or tap the map above to pin manually)...", "");
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          getLocationBtn.disabled = false;
+          applyPosition(pos);
+        },
+        err => {
+          navigator.geolocation.getCurrentPosition(
+            pos2 => {
+              getLocationBtn.disabled = false;
+              applyPosition(pos2);
+            },
+            err2 => {
+              getLocationBtn.disabled = false;
+              let msg = "Could not auto-detect GPS. Tap anywhere on the map above to drop the pin.";
+              if (err2 && err2.code === 1) msg = "Browser Location permission is blocked. Allow Location in your browser address bar, or tap the map above to drop a pin.";
+              setStatus(msg, "error");
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+          );
+        },
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 }
+      );
+    }
+
+    function validCoord(v, min, max){
+      if (v === "") return true;
+      const n = Number(v);
+      return isFinite(n) && n >= min && n <= max;
+    }
+
+    function resetAfterSave(){
+      clearPhotos();
+      remarks.value = "";
+      if (confirmEmail) confirmEmail.value = "";
+      latitude.value = "";
+      longitude.value = "";
+      fuelDieselBefore.value = "";
+      fuelDiesel.value = "";
+      fuelGas91Before.value = "";
+      fuelGas91.value = "";
+      fuelGas95Before.value = "";
+      fuelGas95.value = "";
+      fuelGas97Before.value = "";
+      fuelGas97.value = "";
+      fuelKeroseneBefore.value = "";
+      fuelKerosene.value = "";
+      if (!params.get("mapLink")) mapLink.value = "";
+      updateLiveDiffs();
+      updateMapButton();
+      store("dc-draft-gas", null);
+    }
+
+    async function saveRecord(){
+      const fuelBeforeMap = {
+        "Diesel": fuelDieselBefore.value.trim(),
+        "Gasoline 91": fuelGas91Before.value.trim(),
+        "Gasoline 95": fuelGas95Before.value.trim(),
+        "Gasoline 97": fuelGas97Before.value.trim(),
+        "Kerosene": fuelKeroseneBefore.value.trim()
+      };
+      const fuelMap = {
+        "Diesel": fuelDiesel.value.trim(),
+        "Gasoline 91": fuelGas91.value.trim(),
+        "Gasoline 95": fuelGas95.value.trim(),
+        "Gasoline 97": fuelGas97.value.trim(),
+        "Kerosene": fuelKerosene.value.trim()
+      };
+      const fuelSummaryParts = Object.keys(fuelMap)
+        .filter(k => fuelMap[k] !== "" || fuelBeforeMap[k] !== "")
+        .map(k => {
+          const bef = fuelBeforeMap[k];
+          const cur = fuelMap[k];
+          if (bef && cur) {
+            const d = parseFloat(cur) - parseFloat(bef);
+            const diffStr = !isNaN(d) ? (" (" + (d > 0 ? "+" : "") + d.toFixed(2) + ")") : "";
+            return k + ": Before ₱" + bef + " → After ₱" + cur + diffStr;
+          } else if (bef && !cur) {
+            return k + ": Before ₱" + bef;
+          }
+          return k + ": After ₱" + cur;
+        });
+      const autoNature = natureType.value.trim() || (fuelSummaryParts.length ? fuelSummaryParts.join(" | ") : "Fuel Station");
+      const combinedRemarks = [
+        remarks.value.trim(),
+        fuelSummaryParts.length ? ("Fuels — " + fuelSummaryParts.join(", ")) : ""
+      ].filter(Boolean).join("\n");
+
+      const base = {
+        timestamp: new Date().toISOString(),
+        businessName: businessName.value.trim(),
+        owner: owner.value.trim(),
+        inspector: inspector.value.trim(),
+        email: confirmEmail ? confirmEmail.value.trim() : "",
+        natureType: autoNature,
+        address: address.value.trim(),
+        latitude: latitude.value.trim(),
+        longitude: longitude.value.trim(),
+        mapLink: mapLink.value.trim(),
+        remarks: combinedRemarks,
+        dieselBefore: fuelBeforeMap["Diesel"],
+        diesel: fuelMap["Diesel"],
+        gasoline91Before: fuelBeforeMap["Gasoline 91"],
+        gasoline91: fuelMap["Gasoline 91"],
+        gasoline95Before: fuelBeforeMap["Gasoline 95"],
+        gasoline95: fuelMap["Gasoline 95"],
+        gasoline97Before: fuelBeforeMap["Gasoline 97"],
+        gasoline97: fuelMap["Gasoline 97"],
+        keroseneBefore: fuelBeforeMap["Kerosene"],
+        kerosene: fuelMap["Kerosene"],
+        fuelPricesBefore: fuelBeforeMap,
+        fuelPrices: fuelMap,
+        folderId: extractFolderId(DRIVE_FOLDER_URL),
+        status: "Inspected",
+        source: "Mobile App Entry"
+      };
+
+      if (!base.businessName) {
+        setStatus("Station / Business Name is required.", "error");
+        businessName.focus();
+        return;
+      }
+      if (!validCoord(base.latitude, -90, 90) || !validCoord(base.longitude, -180, 180)) {
+        setStatus("Latitude and longitude must be numbers, for example 14.086000 and 121.149700.", "error");
+        latitude.focus();
+        return;
+      }
+
+      saveBtn.disabled = true;
+      try {
+        const urls = await uploadPending(photos);
+        setStatus("Saving record to Google Sheet...", "");
+        const resData = await postRecord(withPhotos(base, urls));
+        if (base.email) {
+          if (resData && resData.emailSent) {
+            setStatus("Record saved (24 columns) and confirmation email sent to " + base.email + "!", "success");
+          } else if (resData && resData.emailError) {
+            setStatus("Record saved to sheet, but email failed: " + resData.emailError, "error");
+          } else {
+            setStatus("Record saved, but your Apps Script Web App URL is still running the old 18-column script (no email/Cols S-X). Deploy a New deployment in Apps Script and paste the new URL in Backend Settings.", "error");
+          }
+        } else {
+          setStatus("Record and Google Drive photos saved successfully.", "success");
+        }
+        resetAfterSave();
+        flushQueue(false);
+      } catch (error) {
+        console.error(error);
+        if (error instanceof NetError) {
+          try {
+            await qAdd({ payload: base, photos: photos.map(p => ({ blob: p.blob, remote: p.remote || "" })), created: Date.now() });
+            setStatus("No connection. The record and photos are saved on this device and will upload when you are back online.", "success");
+            resetAfterSave();
+            refreshQueueUI();
+          } catch (qe) {
+            console.error(qe);
+            setStatus("No connection, and this device could not store the record. Keep this page open and try again.", "error");
+          }
+        } else {
+          setStatus(error.message || "Unable to save record.", "error");
+        }
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    getLocationBtn.addEventListener("click", getLocation);
+    saveBtn.addEventListener("click", saveRecord);
+    photoInput.addEventListener("change", handlePhotoSelect);
+    if (cameraInput) cameraInput.addEventListener("change", handlePhotoSelect);
+    addPhotoBtn.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!photoInput.disabled) photoInput.click();
+      }
+    });
+    if (takePhotoBtn && cameraInput) {
+      takePhotoBtn.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (!cameraInput.disabled) cameraInput.click();
+        }
+      });
+    }
+    syncBtn.addEventListener("click", () => flushQueue(true));
+    window.addEventListener("online", () => { flushQueue(false); });
+    window.addEventListener("beforeunload", e => { if (photos.length) { e.preventDefault(); e.returnValue = ""; } });
+    Object.values(DRAFT_FIELDS).forEach(el => { if (el) el.addEventListener("input", () => { updateLiveDiffs(); queueDraftSave(); }); });
+    mapLink.addEventListener("input", updateMapButton);
+    inspector.addEventListener("input", () => store("dc-inspector", inspector.value.trim()));
+    if (endpointInput) {
+      endpointInput.value = recall("dc-endpoint-v10") || DEFAULT_ENDPOINT;
+      endpointInput.addEventListener("input", () => store("dc-endpoint-v10", endpointInput.value.trim()));
+    }
+
+    renderPhotos();
+    fillFromQuery();
+    if (!prefilled) restoreDraft();
+    inspector.value = recall("dc-inspector") || "";
+    refreshQueueUI().then(items => { if (items.length && navigator.onLine) flushQueue(false); });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  })();
+</script>
+<script defer="" src="faq-voice.js?v=15"></script>
+<script defer src="../bptfo-assistant.js?v=20261202-2"></script>
+</body>
+</html>

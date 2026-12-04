@@ -40,3 +40,9 @@ This repository is the destination for the new Tanauan City implementation. The 
 ## Status
 
 Project initialized. Legacy code review and operational data audit are in progress. No legacy production assets or data sources are modified by this repository initialization.
+
+## Working baseline (Tanauan copy of the BPLO app)
+
+This repository now also contains a working Tanauan City version of the BPTFO/BPLO site, derived from the legacy `BPLO-DB-and-Mapping` structure (portal, field inspection map, gas price inspection, boss dashboard, daily dashboard, zonal values, tax code, procedures, FAQs, reference search, JhaimsDroid assistant, initial business assessment).
+
+All Calamba data was removed: zonal values, tax-code knowledge seed, inspector snapshot and FAQ audio are empty. All endpoints, sheet links, Cloudinary and AdSense IDs are placeholders named `REPLACE_WITH_TANAUAN_*`. See `SETUP-TANAUAN.md`.

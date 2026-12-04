@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "BPTFO Unified Portal",
+  "short_name": "BPTFO Portal",
+  "description": "Unified digital workspace for BPTFO inspection operations, business mapping, management, and office references in Tanauan City.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b2d55",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Discover Tanauan — Fuel Price &amp; Station Search</title>
+<meta content="Search fuel stations and records in Tanauan by station name, brand/owner, fuel type (Diesel, Gasoline 91, Gasoline 95, Gasoline 97, Kerosene), or address. View inspection photos, map pins, and directions." name="description"/>
+<meta content="#0d47a1" name="theme-color"/>
+<meta content="ca-pub-REPLACE_WITH_TANAUAN_ADSENSE_ID" name="google-adsense-account"/>
+<meta content="Discover Tanauan — Fuel Price &amp; Station Search" property="og:title"/>
+<meta content="Search Tanauan fuel prices (Diesel, Gasoline 91, 95, 97, Kerosene), see station photos, and get directions." property="og:description"/>
+<meta content="icon-512.png" property="og:image"/>
+<link href="icon-192.png" rel="icon" type="image/png"/>
+<link href="icon-192.png" rel="apple-touch-icon"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="https://docs.google.com" rel="preconnect"/>
+<link href="https://drive.google.com" rel="preconnect"/>
+<link crossorigin="" href="https://res.cloudinary.com" rel="preconnect"/>
+<link href="style.css?v=inspector-v24" rel="stylesheet"/>
+<script defer="" src="theme.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-REPLACE_WITH_TANAUAN_ADSENSE_ID"></script>
+<link rel="stylesheet" href="../app-shell.css"><script defer src="../app-shell.js"></script></head>
+<body data-faq-page="search">
+<a class="skip-link" href="#q">Skip to station search</a>
+<div class="app">
+<header class="hero">
+<div class="hero-top-bar">
+<a class="home-pill-btn" href="../index.html" title="Back to BPTFO Inspection Homepage">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+<span>BPTFO Home</span>
+</a>
+<span style="font-size:11px;font-weight:700;color:var(--muted);">BPTFO Inspection</span>
+</div>
+
+<button aria-label="Switch to dark mode" aria-pressed="false" class="logo-theme-button" data-theme-toggle="" title="Switch theme" type="button">
+<img alt="Business Permits and Tricycle Franchising Office logo" height="70" src="logo.webp" width="70"/>
+</button>
+<h1>Discover Tanauan</h1>
+<p>Fuel Prices (Diesel, Gasoline 91/95/97, Kerosene) &amp; Field Inspection</p>
+</header>
+<section class="search" role="search">
+<label class="sr-only" for="q">Search station, brand/owner, fuel type, or address</label>
+<input aria-controls="results" autocapitalize="off" autocomplete="off" class="field" enterkeyhint="search" id="q" placeholder="Search station, brand, fuel type, or barangay/address" spellcheck="false" type="search"/>
+<div class="actions">
+<button class="btn btn-primary" id="searchBtn" type="button">Search</button>
+<button aria-pressed="false" class="btn btn-secondary" id="nearBtn" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          Near me
+        </button>
+<button class="btn btn-secondary" id="clearBtn" type="button">Clear</button>
+</div>
+<div aria-label="Fuel type filter" class="fuel-filter-bar" id="fuelSeg" role="group">
+<button aria-pressed="true" data-fuel="all" type="button">All Fuels</button>
+<button aria-pressed="false" data-fuel="Diesel" type="button">Diesel</button>
+<button aria-pressed="false" data-fuel="Gasoline 91" type="button">Gasoline 91</button>
+<button aria-pressed="false" data-fuel="Gasoline 95" type="button">Gasoline 95</button>
+<button aria-pressed="false" data-fuel="Gasoline 97" type="button">Gasoline 97</button>
+<button aria-pressed="false" data-fuel="Kerosene" type="button">Kerosene</button>
+</div>
+<div aria-label="Map filter" class="seg" id="scopeSeg" role="group" style="margin:0 0 8px">
+<button aria-pressed="true" data-scope="all" type="button">All</button>
+<button aria-pressed="false" data-scope="exact" type="button">Exact map</button>
+<button aria-pressed="false" data-scope="approx" type="button">No exact map</button>
+</div>
+<div class="status-row">
+<div aria-live="polite" id="status" role="status">Preparing data...</div>
+<div aria-label="Results view" class="seg" role="group">
+<button aria-pressed="true" id="listTab" type="button">List</button>
+<button aria-pressed="false" id="mapTab" type="button">Map</button>
+</div>
+</div>
+</section>
+<div aria-label="Station search results" id="results"></div>
+<button class="btn btn-secondary more" hidden="" id="moreBtn" type="button">Show more</button>
+<div class="map-wrap" hidden="" id="mapWrap">
+<div aria-label="Map of matching stations" id="map" role="application"></div>
+<p class="map-note" id="mapNote"></p>
+</div>
+<div class="ad-slot" hidden="" id="adResults"></div>
+</div>
+<section aria-label="Help Center and Jhaims Café information" class="jc-bottom">
+<div class="jc-footer-shell">
+<div class="jc-main-col"><div class="jc-help-card">
+<div class="jc-help-intro"><small>Help Center</small><h2>Frequently Asked Questions</h2><p>Quick answers about Discover Tanauan Fuel &amp; Inspection.</p></div>
+<div class="jc-faq-area"><div class="jc-faq-list"><details><summary>What can I search for?</summary><p>Search by station or business name, brand/owner, fuel type (Diesel, Gasoline 91, Gasoline 95, Gasoline 97, and Kerosene), or address.</p></details><details><summary>What does "Near me" do?</summary><p>It uses device location to sort stations with available map pins by distance.</p></details><details><summary>What does "Map (approx.)" mean?</summary><p>An exact pin was not recorded. Google Maps searches by station name and address instead.</p></details><details><summary>How are inspected records and photos stored?</summary><p>Inspection records are read from the connected Google Sheet CSV and photos are stored in the linked Google Drive folder.</p></details><details><summary>How do I switch dark mode?</summary><p>Click the Discover Tanauan logo at the top of the page.</p></details></div></div>
+</div>
+</div>
+<div class="jc-links-col"><nav aria-label="Footer links" class="jc-link-list">
+<a href="../index.html">BPTFO Home</a>
+<a href="index.html">Search</a><a href="inspection.html">Add Inspection</a><a href="privacy.html">Privacy</a>
+<a href="https://drive.google.com/drive/folders/1814XI3pm1_kjrYAcwOsPlTdA4GfUt6_l?usp=sharing" rel="noopener noreferrer" target="_blank">Photo Drive Folder ↗</a>
+<a href="https://jhaimscafe.netlify.app/" rel="noopener noreferrer" target="_blank">Visit Jhaims Café ↗</a>
+<a href="https://www.youtube.com/@jhaimscafe" rel="noopener noreferrer" target="_blank">YouTube</a><a href="https://m.me/JhaimsCafe" rel="noopener noreferrer" target="_blank">Message on Messenger ↗</a><a href="mailto:jhaimscafe@gmail.com?subject=Discover%20Tanauan%20inquiry">Email Jhaims Café ↗</a>
+</nav></div></div><footer class="jc-footer-note"><p><strong>© 2026 Jhaims Café.</strong> Resources are curated links and educational content; not affiliated with any government agency.</p></footer></section>
+<nav aria-label="Main navigation" class="nav">
+<a href="../index.html" title="BPTFO Inspection Home">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+<span>Home</span>
+</a>
+
+<a aria-current="page" class="active" href="index.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.65" y1="20" y2="16.65"></line></svg>
+<span>Search</span>
+</a>
+<a href="inspection.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 11h6"></path><path d="M9 15h6"></path><path d="M9 7h6"></path><rect height="18" rx="2" width="14" x="5" y="3"></rect></svg>
+<span>Add Inspection</span>
+</a>
+</nav>
+<div aria-label="Photo viewer" aria-modal="true" class="viewer" hidden="" id="viewer" role="dialog">
+<button aria-label="Close photo viewer" class="v-close" id="vClose" type="button">✕</button>
+<div class="v-count" id="vCount"></div>
+<button aria-label="Previous photo" class="v-nav v-prev" id="vPrev" type="button">‹</button>
+<div class="v-stage" id="vStage">
+<div class="spinner" id="vSpin"></div>
+<img alt="" id="vImg"/>
+</div>
+<button aria-label="Next photo" class="v-nav v-next" id="vNext" type="button">›</button>
+<div class="v-cap" id="vCap"></div>
+</div>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
+<script>
+  window.addEventListener("DOMContentLoaded", function(){
+    "use strict";
+    const FUEL_TYPES = ["Diesel", "Gasoline 91", "Gasoline 95", "Gasoline 97", "Kerosene"];
+    const CSVS = [
+      {
+        url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRE3nnqwKMGzRb3xpsQExu1H-U3zPh7UleW6trxRA1VK7-gW-Z-m4AUNp6JxUCtZJZ2DXX7SFCIYoDS/pub?gid=0&single=true&output=csv",
+        name: 1,        // B = Station / Business Name
+        owner: 2,       // C = Brand / Owner
+        inspector: 3,   // D = Inspector
+        nature: 4,      // E = Nature / Type / Fuel Summary
+        address: 5,     // F = Address / Barangay
+        latCol: 6,      // G = Latitude
+        lngCol: 7,      // H = Longitude
+        mapLink: 8,     // I = Map Link
+        remarks: 9,     // J = Remarks
+        photo: 12,          // M = Photo Link (Google Drive or Cloudinary)
+        dieselBefore: 13,   // N = Diesel (Before)
+        diesel: 14,         // O = Diesel (Actual / After)
+        gas91Before: 15,    // P = Gasoline 91 (Before)
+        gas91: 16,          // Q = Gasoline 91 (Actual / After)
+        gas95Before: 17,    // R = Gasoline 95 (Before)
+        gas95: 18,          // S = Gasoline 95 (Actual / After)
+        gas97Before: 19,    // T = Gasoline 97 (Before)
+        gas97: 20,          // U = Gasoline 97 (Actual / After)
+        keroseneBefore: 21, // V = Kerosene (Before)
+        kerosene: 22,       // W = Kerosene (Actual / After)
+        emailCol: 23,       // X = Confirmation Email
+        date: 0,        // A = Timestamp
+        source: "Fuel & Inspection Records",
+        kind: "inspected",
+        priority: 0,
+        enabled: true
+      }
+    ];
+
+    const AD_CLIENT = "ca-pub-REPLACE_WITH_TANAUAN_ADSENSE_ID";
+    const AD_SLOT = "";
+    const AD_SLOT_2 = "";
+    const MIN_RESULTS_FOR_AD = 3;
+    const PAGE_SIZE = 30;
+    const MAX_RESULTS = 300;
+    const MAX_MARKERS = 1500;
+    const TANAUAN = [14.0860, 121.1497];
+
+    const $ = id => document.getElementById(id);
+    const qInput = $("q"), statusBox = $("status"), resultsBox = $("results");
+    const searchBtn = $("searchBtn"), clearBtn = $("clearBtn"), nearBtn = $("nearBtn");
+    const moreBtn = $("moreBtn"), listTab = $("listTab"), mapTab = $("mapTab");
+    const mapWrap = $("mapWrap"), mapNote = $("mapNote");
+
+    function esc(value){
+      return String(value ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+    function norm(s){
+      return String(s || "").toLowerCase().normalize("NFD")
+        .replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+    }
+    function safeUrl(u){
+      try {
+        const x = new URL(String(u || "").trim());
+        return (x.protocol === "https:" || x.protocol === "http:") ? x.href : "";
+      } catch (e) { return ""; }
+    }
+    let toastTimer;
+    function toast(msg){
+      const t = $("toast");
+      t.textContent = msg; t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+    }
+
+    const DIRECT_MAP_RE = /^https?:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/i;
+    function isDirectMapLink(v){ return DIRECT_MAP_RE.test(String(v || "").trim()); }
+    function inPH(lat, lng){ return lat >= 4 && lat <= 22 && lng >= 116 && lng <= 128; }
+    function parseCoords(text){
+      if (!text) return null;
+      let s = String(text);
+      try { s = decodeURIComponent(s); } catch (e) {}
+      const pats = [
+        /@(-?\d{1,3}\.\d+),\s*(-?\d{1,3}\.\d+)/,
+        /!3d(-?\d{1,3}\.\d+)!4d(-?\d{1,3}\.\d+)/,
+        /[?&](?:q|query|ll|destination|center)=\s*(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/,
+        /^\s*(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/
+      ];
+      for (const p of pats) {
+        const m = s.match(p);
+        if (m) {
+          const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+          if (inPH(lat, lng)) return { lat, lng };
+        }
+      }
+      return null;
+    }
+    function approxQuery(x){
+      const addr = /^https?:/i.test(x.address) ? "" : x.address;
+      let q = (x.addressOnly ? addr : [x.name, addr].filter(Boolean).join(", "));
+      if (!q) return "";
+      if (!/tanauan/i.test(q)) q += ", Tanauan, Batangas";
+      return q;
+    }
+    function mapInfo(x){
+      const direct = [x.mapLink, x.address].map(v => (isDirectMapLink(v) ? safeUrl(v) : "")).find(Boolean);
+      if (direct) return { href: direct, exact: true };
+      if (x.coords) return { href: "https://www.google.com/maps/search/?api=1&query=" + x.coords.lat + "," + x.coords.lng, exact: true };
+      const q = approxQuery(x);
+      if (q) return { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q), exact: false };
+      return null;
+    }
+    function directionsUrl(x){
+      if (x.coords) return "https://www.google.com/maps/dir/?api=1&destination=" + x.coords.lat + "," + x.coords.lng;
+      if (x.direct) return "";
+      const q = approxQuery(x);
+      return q ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q) : "";
+    }
+    function haversine(a, b){
+      const R = 6371, toRad = d => d * Math.PI / 180;
+      const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
+    function fmtDist(km){ return km < 1 ? Math.round(km * 1000 / 10) * 10 + " m" : km.toFixed(1) + " km"; }
+
+    function extractDriveId(u){
+      const s = String(u || "");
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      if (m2 && /drive\.google\.com|docs\.google\.com|googleusercontent\.com/i.test(s)) return m2[1];
+      const m3 = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (m3 && /drive\.google\.com|googleusercontent\.com/i.test(s)) return m3[1];
+      return "";
+    }
+    function extractPhotos(){
+      const found = [];
+      const add = u => { if (u && !found.includes(u)) found.push(u); };
+      Array.from(arguments).forEach(text => {
+        const str = String(text || "");
+        const urls = str.match(/https?:\/\/[^\s|,"')<>]+/g) || [];
+        urls.forEach(u => {
+          if (/drive\.google\.com\/drive\/folders\//i.test(u)) return;
+          const dId = extractDriveId(u);
+          if (dId) {
+            add("https://drive.google.com/uc?export=view&id=" + dId);
+          } else if (/res\.cloudinary\.com|\.(jpe?g|png|webp|gif)(\?|$)/i.test(u) || /googleusercontent\.com/i.test(u)) {
+            add(u);
+          }
+        });
+      });
+      return found;
+    }
+    function cld(u, t, driveSize){
+      const dId = extractDriveId(u);
+      if (dId) return "https://drive.google.com/thumbnail?id=" + dId + "&sz=" + (driveSize || "w1000");
+      return u.includes("/upload/") ? u.replace("/upload/", "/upload/" + t + "/") : u;
+    }
+    const bannerUrl = u => cld(u, "c_fill,w_720,h_320,g_auto,q_auto,f_auto", "w800");
+    const thumbUrl = u => cld(u, "c_fill,w_160,h_160,q_auto,f_auto", "w240");
+    const fullUrl = u => cld(u, "c_limit,w_1600,q_auto,f_auto", "w1600");
+
+    function parseDate(s){
+      s = String(s || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d)) return d.toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" });
+      }
+      const m = s.match(/^\d{1,2}\/\d{1,2}\/\d{4}/);
+      return m ? m[0] : "";
+    }
+    function isYesLike(v){ return /^(y|yes|true|done|inspected|✓|x|1)$/i.test(v); }
+    function isNoLike(v){ return /^(n|no|false|pending|not yet|0)$/i.test(v); }
+
+    function extractFuelsFromText(text, fuelsObj, fuelsBeforeObj){
+      const s = String(text || "");
+      const hasExplicitTags = /(?:before\s*₱|after\s*₱|→|->)/i.test(s);
+      const patterns = [
+        { key: "Diesel", nameRe: "diesel" },
+        { key: "Gasoline 91", nameRe: "(?:gas(?:oline)?\\s*91|unleaded\\s*91|ron\\s*91)" },
+        { key: "Gasoline 95", nameRe: "(?:gas(?:oline)?\\s*95|ron\\s*95)" },
+        { key: "Gasoline 97", nameRe: "(?:gas(?:oline)?\\s*97|ron\\s*97)" },
+        { key: "Kerosene", nameRe: "kerosene" }
+      ];
+      patterns.forEach(p => {
+        // 1. Check for "Before X -> After Y" or "X -> Y" (overrides shifted cell values if explicit tags exist)
+        const pairRe = new RegExp(p.nameRe + "\\s*[:=-]?\\s*(?:before\\s*)?(?:₱|php\\s*)?(\\d+(?:\\.\\d{1,2})?)\\s*(?:→|->|to)\\s*(?:after\\s*|actual\\s*)?(?:₱|php\\s*)?(\\d+(?:\\.\\d{1,2})?)", "i");
+        const mPair = s.match(pairRe);
+        if (mPair) {
+          if (fuelsBeforeObj) fuelsBeforeObj[p.key] = mPair[1];
+          fuelsObj[p.key] = mPair[2];
+          return;
+        }
+        // 2. Check for "Before X" only
+        const befOnlyRe = new RegExp(p.nameRe + "\\s*[:=-]?\\s*before\\s*(?:₱|php\\s*)?(\\d+(?:\\.\\d{1,2})?)", "i");
+        const mBef = s.match(befOnlyRe);
+        if (mBef) {
+          if (fuelsBeforeObj) fuelsBeforeObj[p.key] = mBef[1];
+          if (hasExplicitTags) fuelsObj[p.key] = "";
+          return;
+        }
+        // 3. Check for "After X" only
+        const afterOnlyRe = new RegExp(p.nameRe + "\\s*[:=-]?\\s*(?:after|actual)\\s*(?:₱|php\\s*)?(\\d+(?:\\.\\d{1,2})?)", "i");
+        const mAfter = s.match(afterOnlyRe);
+        if (mAfter) {
+          fuelsObj[p.key] = mAfter[1];
+          if (hasExplicitTags && fuelsBeforeObj) fuelsBeforeObj[p.key] = "";
+          return;
+        }
+        // 4. Fallback single price
+        const curOnlyRe = new RegExp(p.nameRe + "\\s*[:=-]?\\s*(?:₱|php\\s*)?(\\d+(?:\\.\\d{1,2})?)", "i");
+        const mCur = s.match(curOnlyRe);
+        if (mCur && !fuelsObj[p.key]) {
+          fuelsObj[p.key] = mCur[1];
+        }
+      });
+    }
+
+    function detectHeaderMap(row){
+      const map = {};
+      row.forEach((cellVal, idx) => {
+        const h = norm(cellVal);
+        if (!h) return;
+        if (map.date === undefined && /\b(timestamp|date|time)\b/.test(h)) map.date = idx;
+        else if (map.name === undefined && /\b(business|station|establishment|store|name)\b/.test(h) && !/owner|inspector/.test(h)) map.name = idx;
+        else if (map.owner === undefined && /\b(owner|brand|company|operator|proprietor)\b/.test(h)) map.owner = idx;
+        else if (map.inspector === undefined && /\b(inspector|reporter|checked by)\b/.test(h)) map.inspector = idx;
+        else if (map.nature === undefined && /\b(nature|type|category|kind|fuel type)\b/.test(h)) map.nature = idx;
+        else if (map.address === undefined && /\b(address|barangay|brgy|location|street)\b/.test(h)) map.address = idx;
+        else if (map.latCol === undefined && /\b(lat|latitude)\b/.test(h)) map.latCol = idx;
+        else if (map.lngCol === undefined && /\b(lng|lon|longitude)\b/.test(h)) map.lngCol = idx;
+        else if (map.mapLink === undefined && /\b(map|google map|pin|coordinates)\b/.test(h)) map.mapLink = idx;
+        else if (map.remarks === undefined && /\b(remarks|notes|comment|findings)\b/.test(h)) map.remarks = idx;
+        else if (map.photo === undefined && /\b(photo|image|picture|drive|attachment)\b/.test(h)) map.photo = idx;
+        else if (map.dieselBefore === undefined && /\bdiesel\b/.test(h) && /before|prev|old/.test(h)) map.dieselBefore = idx;
+        else if (map.diesel === undefined && /\bdiesel\b/.test(h) && !/before|prev|old/.test(h)) map.diesel = idx;
+        else if (map.gas91Before === undefined && /(91|unleaded)/.test(h) && /before|prev|old/.test(h)) map.gas91Before = idx;
+        else if (map.gas91 === undefined && /(91|unleaded)/.test(h) && !/before|prev|old/.test(h)) map.gas91 = idx;
+        else if (map.gas95Before === undefined && /95/.test(h) && /before|prev|old/.test(h)) map.gas95Before = idx;
+        else if (map.gas95 === undefined && /95/.test(h) && !/before|prev|old/.test(h)) map.gas95 = idx;
+        else if (map.gas97Before === undefined && /97/.test(h) && /before|prev|old/.test(h)) map.gas97Before = idx;
+        else if (map.gas97 === undefined && /97/.test(h) && !/before|prev|old/.test(h)) map.gas97 = idx;
+        else if (map.keroseneBefore === undefined && /\bkerosene\b/.test(h) && /before|prev|old/.test(h)) map.keroseneBefore = idx;
+        else if (map.kerosene === undefined && /\bkerosene\b/.test(h) && !/before|prev|old/.test(h)) map.kerosene = idx;
+      });
+      return map;
+    }
+
+    function parseSheet(cfg, text){
+      const rows = Papa.parse(text, { skipEmptyLines: true }).data;
+      const out = [];
+      if (!rows.length) return out;
+      let headerRowIdx = -1;
+      for (let hIdx = 0; hIdx < Math.min(rows.length, 6); hIdx++) {
+        const rowStr = rows[hIdx].join(" ").toLowerCase();
+        if (/\b(timestamp|station \/ business name|business trade name|owner's name|account no\.|permit no\.|diesel)\b/.test(rowStr)) {
+          headerRowIdx = hIdx;
+          break;
+        }
+      }
+      const hMap = headerRowIdx >= 0 ? detectHeaderMap(rows[headerRowIdx]) : {};
+      const col = key => (hMap[key] !== undefined ? hMap[key] : cfg[key]);
+
+      rows.forEach((r, i) => {
+        if (headerRowIdx >= 0 && i <= headerRowIdx) return;
+        const firstCells = [r[0], r[1], r[2]].map(v => String(v || "").trim()).filter(Boolean);
+        if (firstCells.length && /^(fuel\/lpg retail outlets|as of |count$)/i.test(firstCells[0])) return;
+        const cols18to23Empty = [18, 19, 20, 21, 22, 23].every(cIdx => !String(r[cIdx] ?? "").trim());
+        const isLegacy18Col = (cols18to23Empty && cfg.diesel === 14);
+        const legacyMap = { dieselBefore: -1, diesel: 13, gas91Before: -1, gas91: 14, gas95Before: -1, gas95: 15, gas97Before: -1, gas97: 16, keroseneBefore: -1, kerosene: 17 };
+        const cell = k => {
+          const c = isLegacy18Col && legacyMap[k] !== undefined ? legacyMap[k] : col(k);
+          return (typeof c === "number" && c >= 0) ? String(r[c] ?? "").trim() : "";
+        };
+        const fuelsBefore = {
+          "Diesel": cell("dieselBefore"),
+          "Gasoline 91": cell("gas91Before"),
+          "Gasoline 95": cell("gas95Before"),
+          "Gasoline 97": cell("gas97Before"),
+          "Kerosene": cell("keroseneBefore")
+        };
+        const fuels = {
+          "Diesel": cell("diesel"),
+          "Gasoline 91": cell("gas91"),
+          "Gasoline 95": cell("gas95"),
+          "Gasoline 97": cell("gas97"),
+          "Kerosene": cell("kerosene")
+        };
+        const nature = cell("nature");
+        const brgy = typeof cfg.barangayCol === "number" ? String(r[cfg.barangayCol] ?? "").trim() : "";
+        const zone = typeof cfg.zoneCol === "number" ? String(r[cfg.zoneCol] ?? "").trim() : "";
+        const contact = typeof cfg.contactCol === "number" ? String(r[cfg.contactCol] ?? "").trim() : "";
+        const extraMeta = [brgy ? ("Brgy: " + brgy) : "", zone, contact ? ("Tel: " + contact) : ""].filter(Boolean).join(" · ");
+        const rawRemarks = cell("remarks");
+        const remarks = [extraMeta, rawRemarks].filter(Boolean).join(" | ");
+        extractFuelsFromText(nature, fuels, fuelsBefore);
+        extractFuelsFromText(remarks, fuels, fuelsBefore);
+        const activeFuels = FUEL_TYPES.filter(f => fuels[f] !== "" || new RegExp(f, "i").test(nature) || new RegExp(f, "i").test(remarks));
+
+        const latRaw = cell("latCol"), lngRaw = cell("lngCol");
+        const latLngText = (latRaw && lngRaw) ? (latRaw + "," + lngRaw) : "";
+
+        const x = {
+          name: cell("name") || (r[0] && !parseDate(r[0]) ? String(r[0]).trim() : ""),
+          owner: cell("owner"),
+          nature: nature,
+          address: cell("address"),
+          mapLink: cell("mapLink") || latLngText,
+          inspectedVal: cell("inspected"),
+          inspector: cell("inspector"),
+          notes: remarks,
+          date: parseDate(cell("date")),
+          source: cfg.source || "",
+          addressOnly: !!cfg.addressOnly,
+          kind: cfg.kind || "inspected",
+          priority: cfg.priority ?? 999,
+          fuelsBefore: fuelsBefore,
+          fuels: fuels,
+          activeFuels: activeFuels,
+          photos: extractPhotos(
+            cell("photo"),
+            remarks,
+            r.join(" ")
+          )
+        };
+        if (!(x.name || x.owner || x.nature || x.address || x.mapLink || activeFuels.length)) return;
+        prepare(x);
+        out.push(x);
+      });
+      return out;
+    }
+
+    function prepare(x){
+      const fuelText = FUEL_TYPES.filter(f => x.fuels[f] || x.activeFuels.includes(f))
+        .map(f => f + " " + (x.fuels[f] || "")).join(" ");
+      x.n = {
+        name: norm(x.name),
+        owner: norm(x.owner),
+        nature: norm(x.nature + " " + fuelText),
+        address: norm(x.address)
+      };
+      x.hay = [x.n.name, x.n.owner, x.n.nature, x.n.address, norm(x.notes)].join(" ");
+      x.direct = isDirectMapLink(x.mapLink) || isDirectMapLink(x.address);
+      x.coords = parseCoords(x.mapLink) || parseCoords(x.address);
+      x.pin = x.direct || !!x.coords;
+    }
+
+    function idb(){
+      return new Promise((res, rej) => {
+        const r = indexedDB.open("dc-cache-fuel-v1", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("csv");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    function cacheGet(key){
+      return idb().then(db => new Promise(res => {
+        const q = db.transaction("csv").objectStore("csv").get(key);
+        q.onsuccess = () => res(q.result || null);
+        q.onerror = () => res(null);
+      })).catch(() => null);
+    }
+    function cacheSet(key, val){
+      return idb().then(db => new Promise(res => {
+        const tx = db.transaction("csv", "readwrite");
+        tx.objectStore("csv").put(val, key);
+        tx.oncomplete = () => res();
+        tx.onerror = () => res();
+      })).catch(() => {});
+    }
+
+    let DATA = [];
+    const texts = new Array(CSVS.length).fill(null);
+    const parsed = CSVS.map(() => []);
+    const load = { pending: 0, failed: 0, everLoaded: false };
+
+    let matches = [];
+    let shown = [];
+    let limit = PAGE_SIZE;
+    let view = "list";
+    let nearPos = null;
+    let scope = "all";
+    let selectedFuel = "all";
+
+    function scoreItem(x, q, tokens){
+      const n = x.n;
+      let score = 0;
+      if (n.name === q) score += 100; else if (n.name.startsWith(q)) score += 60; else if (n.name.includes(q)) score += 40;
+      if (n.owner === q) score += 50; else if (n.owner.startsWith(q)) score += 30; else if (n.owner.includes(q)) score += 20;
+      if (n.nature === q) score += 35; else if (n.nature.startsWith(q)) score += 25; else if (n.nature.includes(q)) score += 15;
+      if (n.address === q) score += 30; else if (n.address.startsWith(q)) score += 20; else if (n.address.includes(q)) score += 10;
+      tokens.forEach(t => {
+        if (new RegExp("(^|\s)" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(n.name)) score += 5;
+      });
+      if (x.pin) score += 8;
+      return score;
+    }
+
+    function dedupe(list){
+      const seen = new Map();
+      return list.filter(w => {
+        const x = w.x;
+        const key = [x.n.name, x.n.owner, x.n.address, x.date].join("|");
+        if (seen.has(key)) {
+          const first = seen.get(key).x;
+          x.photos.forEach(u => { if (!first.photos.includes(u)) first.photos.push(u); });
+          FUEL_TYPES.forEach(f => { if (!first.fuels[f] && x.fuels[f]) first.fuels[f] = x.fuels[f]; });
+          if (!first.pin && x.pin) {
+            first.mapLink = x.mapLink; first.coords = x.coords; first.direct = x.direct; first.pin = x.pin;
+          }
+          return false;
+        }
+        seen.set(key, w);
+        return true;
+      });
+    }
+
+    function computeMatches(){
+      const q = norm(qInput.value);
+      const tokens = q.split(" ").filter(Boolean);
+      let pool = DATA.slice();
+      if (tokens.length) {
+        pool = pool.filter(x => tokens.every(t => x.hay.includes(t)));
+      }
+      if (selectedFuel !== "all") {
+        pool = pool.filter(x => x.fuels[selectedFuel] !== "" || x.activeFuels.includes(selectedFuel));
+      }
+      if (scope !== "all") {
+        pool = pool.filter(x => {
+          const m = mapInfo(x);
+          return scope === "exact" ? (m && m.exact) : !(m && m.exact);
+        });
+      }
+      let list = pool.map(x => ({
+        x,
+        score: tokens.length ? scoreItem(x, q, tokens) : 0,
+        dist: (nearPos && x.coords) ? haversine(nearPos, x.coords) : Infinity,
+        fuelNum: selectedFuel !== "all" && x.fuels[selectedFuel] && !isNaN(parseFloat(x.fuels[selectedFuel]))
+          ? parseFloat(x.fuels[selectedFuel]) : Infinity
+      }));
+      list.sort((a, b) => {
+        if (nearPos && a.dist !== b.dist) return a.dist - b.dist;
+        if (selectedFuel !== "all" && a.fuelNum !== b.fuelNum) return a.fuelNum - b.fuelNum;
+        if (b.score !== a.score) return b.score - a.score;
+        if (a.x.priority !== b.x.priority) return a.x.priority - b.x.priority;
+        return a.x.name.localeCompare(b.x.name);
+      });
+      return dedupe(list).slice(0, view === "map" ? MAX_MARKERS : MAX_RESULTS);
+    }
+
+    function statusSuffix(){
+      let s = "";
+      if (load.pending > 0) s += " · updating…";
+      else if (load.failed > 0) s += " · " + load.failed + " source" + (load.failed > 1 ? "s" : "") + " unavailable";
+      return s;
+    }
+
+    function runSearch(resetLimit){
+      if (resetLimit) limit = PAGE_SIZE;
+      const hasQuery = norm(qInput.value).length > 0 || selectedFuel !== "all";
+      if (!DATA.length) {
+        matches = []; shown = [];
+        if (load.pending > 0) { renderEmpty("Loading fuel & station records…"); statusBox.textContent = "Loading records…"; }
+        else if (load.everLoaded) { renderEmpty("No station records in the sheet yet. Tap Add Inspection below to submit the first fuel record."); statusBox.textContent = "0 records in sheet" + statusSuffix(); }
+        else { renderEmpty("The station records could not be loaded. Check your connection or sheet publishing settings."); statusBox.textContent = "Unable to load data right now."; }
+        updateChrome();
+        return;
+      }
+      matches = computeMatches();
+      if (view === "map") {
+        statusBox.textContent = mapStatus(hasQuery) + statusSuffix();
+        updateChrome();
+        renderMap();
+        return;
+      }
+      if (!matches.length) {
+        shown = [];
+        renderEmpty("No matching fuel station or record found. Try clearing filters or searching fewer words.");
+        statusBox.textContent = "No matching record found" + statusSuffix();
+        updateChrome();
+        return;
+      }
+      shown = matches.slice(0, limit);
+      resultsBox.innerHTML = shown.map((w, i) => renderCard(w, i)).join("");
+      const total = matches.length;
+      statusBox.textContent = (total > shown.length
+        ? "Showing " + shown.length + " of " + total + (total >= MAX_RESULTS ? "+" : "") + " stations"
+        : "Showing " + total + " station" + (total > 1 ? "s" : "")) +
+        (selectedFuel !== "all" ? " (" + selectedFuel + ")" : "") +
+        (nearPos ? ", nearest first" : "") + statusSuffix();
+      updateChrome();
+    }
+
+    function mapStatus(hasQuery){
+      const withPin = matches.filter(w => w.x.coords).length;
+      if (!matches.length) return hasQuery ? "No matching station with a map pin" : "No map pins yet";
+      return hasQuery
+        ? withPin + " matching station" + (withPin > 1 ? "s" : "") + " on the map"
+        : withPin.toLocaleString() + " stations with a map pin";
+    }
+
+    function updateChrome(){
+      const listMode = view === "list";
+      resultsBox.hidden = !listMode;
+      mapWrap.hidden = listMode;
+      moreBtn.hidden = !(listMode && shown.length && matches.length > shown.length);
+      if (!moreBtn.hidden) moreBtn.textContent = "Show more (" + (matches.length - shown.length) + " left)";
+      maybeShowAd(listMode && shown.length >= MIN_RESULTS_FOR_AD);
+    }
+
+    function renderEmpty(message){
+      resultsBox.innerHTML = '<div class="empty">' + esc(message) + "</div>";
+    }
+
+    function renderFuelGrid(x){
+      const items = FUEL_TYPES.filter(f => (x.fuels && x.fuels[f] !== "") || (x.fuelsBefore && x.fuelsBefore[f] !== ""));
+      if (!items.length) return "";
+      return '<div class="fuel-grid" aria-label="Comparative fuel prices">' +
+        items.map(f => {
+          const curRaw = x.fuels ? String(x.fuels[f] || "").trim() : "";
+          const befRaw = x.fuelsBefore ? String(x.fuelsBefore[f] || "").trim() : "";
+          const curNum = parseFloat(curRaw);
+          const befNum = parseFloat(befRaw);
+          const curFormatted = !isNaN(curNum) ? ("₱" + curNum.toFixed(2)) : (curRaw ? esc(curRaw) : "—");
+          const befFormatted = !isNaN(befNum) ? ("₱" + befNum.toFixed(2)) : (befRaw ? esc(befRaw) : "");
+          let diffBadge = "";
+          if (!isNaN(curNum) && !isNaN(befNum)) {
+            const d = curNum - befNum;
+            const cls = d < 0 ? "down" : (d > 0 ? "up" : "same");
+            const sign = d > 0 ? "+" : "";
+            diffBadge = '<span class="fuel-diff ' + cls + '">' + sign + d.toFixed(2) + '</span>';
+          }
+          const highlight = (selectedFuel === f) ? " cheapest" : "";
+          return '<div class="fuel-item' + highlight + '">' +
+            '<span class="fuel-label">' + esc(f) + '</span>' +
+            (befFormatted ? '<div style="font-size:11px;color:var(--muted);margin-bottom:2px">Before: <span class="fuel-before">' + befFormatted + '</span></div>' : '') +
+            '<div><span style="font-size:11px;color:var(--sub);font-weight:700">' + (befFormatted ? 'After: ' : '') + '</span><span class="fuel-price">' + curFormatted + '</span></div>' +
+            diffBadge +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    function chipsFor(x, dist){
+      const c = [];
+      if (x.kind === "inspected") c.push('<span class="chip chip-green">Inspected</span>');
+      else if (x.kind === "pending") c.push('<span class="chip chip-amber">For inspection</span>');
+      else c.push('<span class="chip">Registry</span>');
+      if (x.date) c.push('<span class="chip">' + esc(x.date) + "</span>");
+      FUEL_TYPES.forEach(f => {
+        if ((!x.fuels || !x.fuels[f]) && x.activeFuels && x.activeFuels.includes(f)) {
+          c.push('<span class="chip chip-blue">' + esc(f) + '</span>');
+        }
+      });
+      if (x.kind === "inspected" && !x.photos.length) c.push('<span class="chip">No photo yet</span>');
+      if (dist !== undefined && isFinite(dist)) c.push('<span class="chip chip-blue">' + esc(fmtDist(dist)) + " away</span>");
+      c.push('<span class="chip">' + esc(x.source) + "</span>");
+      return '<div class="chips">' + c.join("") + "</div>";
+    }
+
+    function photoBlock(x, i){
+      if (!x.photos.length) return "";
+      const n = x.photos.length;
+      const label = x.name || "station";
+      let html = '<button type="button" class="banner" data-act="photo" data-i="' + i + '" data-p="0" aria-label="View ' + n + " photo" + (n > 1 ? "s" : "") + " of " + esc(label) + '">' +
+        '<img src="' + esc(bannerUrl(x.photos[0])) + '" alt="' + esc(label) + ' — photo 1" loading="lazy" decoding="async" width="720" height="320">' +
+        (n > 1 ? '<span class="count">1 / ' + n + "</span>" : "") + "</button>";
+      if (n > 1) {
+        const rest = x.photos.slice(1, 5);
+        html += '<div class="thumbs">' + rest.map((u, k) => {
+          const idx = k + 1;
+          const extra = (k === rest.length - 1 && n > 5) ? '<span class="more-badge">+' + (n - 5) + "</span>" : "";
+          return '<button type="button" class="thumb" data-act="photo" data-i="' + i + '" data-p="' + idx + '" aria-label="View photo ' + (idx + 1) + " of " + esc(label) + '">' +
+            '<img src="' + esc(thumbUrl(u)) + '" alt="' + esc(label) + " — photo " + (idx + 1) + '" loading="lazy" decoding="async" width="64" height="64">' + extra + "</button>";
+        }).join("") + "</div>";
+      }
+      return html;
+    }
+
+    function inspectHref(x){
+      const info = mapInfo(x);
+      const params = new URLSearchParams({
+        businessName: x.name || "", owner: x.owner || "", natureType: x.nature || "",
+        address: x.address || "", mapLink: (info && info.exact) ? info.href : ""
+      });
+      if (x.coords) { params.set("lat", x.coords.lat); params.set("lng", x.coords.lng); }
+      if (x.fuelsBefore) {
+        if (x.fuelsBefore["Diesel"]) params.set("dieselBefore", x.fuelsBefore["Diesel"]);
+        if (x.fuelsBefore["Gasoline 91"]) params.set("gas91Before", x.fuelsBefore["Gasoline 91"]);
+        if (x.fuelsBefore["Gasoline 95"]) params.set("gas95Before", x.fuelsBefore["Gasoline 95"]);
+        if (x.fuelsBefore["Gasoline 97"]) params.set("gas97Before", x.fuelsBefore["Gasoline 97"]);
+        if (x.fuelsBefore["Kerosene"]) params.set("keroseneBefore", x.fuelsBefore["Kerosene"]);
+      }
+      if (x.fuels) {
+        if (x.fuels["Diesel"]) params.set("diesel", x.fuels["Diesel"]);
+        if (x.fuels["Gasoline 91"]) params.set("gas91", x.fuels["Gasoline 91"]);
+        if (x.fuels["Gasoline 95"]) params.set("gas95", x.fuels["Gasoline 95"]);
+        if (x.fuels["Gasoline 97"]) params.set("gas97", x.fuels["Gasoline 97"]);
+        if (x.fuels["Kerosene"]) params.set("kerosene", x.fuels["Kerosene"]);
+      }
+      return "inspection.html?" + params.toString();
+    }
+
+    function renderCard(w, i){
+      const x = w.x;
+      const info = mapInfo(x);
+      const dir = directionsUrl(x);
+      const canCopy = x.address && !/^https?:/i.test(x.address);
+      return '<article class="card">' +
+        '<div class="name">' + esc(x.name || "Unnamed Station") + "</div>" +
+        (x.owner ? '<div class="owner">' + esc(x.owner) + "</div>" : "") +
+        (x.nature ? '<div class="nature">' + esc(x.nature) + "</div>" : "") +
+        renderFuelGrid(x) +
+        chipsFor(x, w.dist) +
+        '<div class="addr">' + esc(/^https?:/i.test(x.address) ? "Address saved as a map link" : (x.address || "No address provided")) + "</div>" +
+        (x.inspectedVal && !isYesLike(x.inspectedVal) && !isNoLike(x.inspectedVal) ? '<div class="addr">Inspected: ' + esc(x.inspectedVal) + "</div>" : "") +
+        (x.inspector ? '<div class="addr">Inspector: ' + esc(x.inspector) + "</div>" : "") +
+        (x.notes ? '<div class="notes">' + esc(x.notes.length > 180 ? x.notes.slice(0, 177) + "…" : x.notes) + "</div>" : "") +
+        photoBlock(x, i) +
+        '<div class="btns">' +
+          (info ? '<a class="link-btn map" href="' + esc(info.href) + '" target="_blank" rel="noopener noreferrer">' + (info.exact ? "Map" : "Map (approx.)") + "</a>" : "") +
+          (dir ? '<a class="link-btn dir" href="' + esc(dir) + '" target="_blank" rel="noopener noreferrer">Directions</a>' : "") +
+          (canCopy ? '<button type="button" class="link-btn copy" data-act="copy" data-i="' + i + '">Copy address</button>' : "") +
+          '<a class="link-btn inspect" href="' + esc(inspectHref(x)) + '">Update / Inspect</a>' +
+        "</div></article>";
+    }
+
+    resultsBox.addEventListener("click", e => {
+      const el = e.target.closest("[data-act]");
+      if (!el) return;
+      const w = shown[+el.dataset.i];
+      if (!w) return;
+      if (el.dataset.act === "photo") openViewer(w.x, +el.dataset.p, el);
+      else if (el.dataset.act === "copy") copyText(w.x.address);
+    });
+
+    function copyText(text){
+      const done = () => toast("Address copied");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+      } else fallbackCopy(text, done);
+    }
+    function fallbackCopy(text, done){
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Could not copy"); }
+      ta.remove();
+    }
+
+    moreBtn.addEventListener("click", () => { limit += PAGE_SIZE; runSearch(false); });
+
+    const viewer = $("viewer"), vImg = $("vImg"), vSpin = $("vSpin"), vCount = $("vCount"), vCap = $("vCap"), vStage = $("vStage");
+    let vState = { urls: [], i: 0, name: "", opener: null };
+
+    function openViewer(x, index, opener){
+      vState = { urls: x.photos.slice(), i: index, name: x.name || "Station", opener };
+      viewer.hidden = false;
+      document.body.classList.add("lock");
+      showPhoto(index);
+      $("vClose").focus();
+    }
+    function closeViewer(){
+      viewer.hidden = true;
+      document.body.classList.remove("lock");
+      vImg.removeAttribute("src");
+      vImg.classList.remove("zoomed");
+      if (vState.opener && document.contains(vState.opener)) vState.opener.focus();
+    }
+    function showPhoto(i){
+      const n = vState.urls.length;
+      vState.i = (i + n) % n;
+      vImg.classList.remove("zoomed");
+      vSpin.hidden = false;
+      vImg.style.visibility = "hidden";
+      vImg.onload = () => { vSpin.hidden = true; vImg.style.visibility = "visible"; };
+      vImg.onerror = () => { vSpin.hidden = true; vImg.style.visibility = "visible"; toast("Could not load this photo"); };
+      vImg.alt = vState.name + " — photo " + (vState.i + 1);
+      vImg.src = fullUrl(vState.urls[vState.i]);
+      vCount.textContent = (vState.i + 1) + " / " + n;
+      vCap.textContent = vState.name;
+      const multi = n > 1;
+      $("vPrev").hidden = !multi; $("vNext").hidden = !multi;
+      if (multi) { new Image().src = fullUrl(vState.urls[(vState.i + 1) % n]); }
+    }
+    $("vClose").addEventListener("click", closeViewer);
+    $("vPrev").addEventListener("click", () => showPhoto(vState.i - 1));
+    $("vNext").addEventListener("click", () => showPhoto(vState.i + 1));
+    vImg.addEventListener("click", () => vImg.classList.toggle("zoomed"));
+    viewer.addEventListener("click", e => { if (e.target === viewer || e.target === vStage) closeViewer(); });
+    document.addEventListener("keydown", e => {
+      if (viewer.hidden) return;
+      if (e.key === "Escape") closeViewer();
+      else if (e.key === "ArrowLeft" && vState.urls.length > 1) showPhoto(vState.i - 1);
+      else if (e.key === "ArrowRight" && vState.urls.length > 1) showPhoto(vState.i + 1);
+    });
+    let touchX = null;
+    vStage.addEventListener("touchstart", e => { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    vStage.addEventListener("touchend", e => {
+      if (touchX === null || vImg.classList.contains("zoomed") || vState.urls.length < 2) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) showPhoto(vState.i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    let map = null, markerLayer = null, userMarker = null, leafletPromise = null;
+
+    function loadLeaflet(){
+      if (window.L) return Promise.resolve();
+      if (leafletPromise) return leafletPromise;
+      leafletPromise = new Promise((resolve, reject) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+        document.head.appendChild(css);
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+        s.onload = resolve;
+        s.onerror = () => { leafletPromise = null; reject(new Error("map library")); };
+        document.head.appendChild(s);
+      });
+      return leafletPromise;
+    }
+
+    function popupHtml(x){
+      const info = mapInfo(x);
+      const dir = directionsUrl(x);
+      const fuelSummary = FUEL_TYPES.filter(f => x.fuels && x.fuels[f]).map(f => f + ": ₱" + x.fuels[f]).join(" · ");
+      return '<div class="pop"><strong>' + esc(x.name || "Unnamed Station") + "</strong>" +
+        (fuelSummary ? esc(fuelSummary) + "<br>" : (x.nature ? esc(x.nature) + "<br>" : "")) +
+        (x.address && !/^https?:/i.test(x.address) ? esc(x.address) : "") +
+        '<div class="pop-btns">' +
+          (dir ? '<a href="' + esc(dir) + '" target="_blank" rel="noopener noreferrer">Directions</a>' : "") +
+          (info ? '<a href="' + esc(info.href) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : "") +
+          '<a href="' + esc(inspectHref(x)) + '">Inspect</a>' +
+        "</div></div>";
+    }
+
+    function renderMap(){
+      loadLeaflet().then(() => {
+        if (view !== "map") return;
+        if (!map) {
+          map = L.map("map").setView(TANAUAN, 12);
+          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          }).addTo(map);
+          markerLayer = L.layerGroup().addTo(map);
+        }
+        requestAnimationFrame(() => {
+          map.invalidateSize();
+          markerLayer.clearLayers();
+          if (userMarker) { userMarker.remove(); userMarker = null; }
+          const pts = [];
+          matches.forEach(w => {
+            const x = w.x;
+            if (!x.coords) return;
+            const color = x.kind === "inspected" ? "#2e8b57" : (x.kind === "pending" ? "#f2b705" : "#0d47a1");
+            const m = L.circleMarker([x.coords.lat, x.coords.lng], {
+              radius: 9, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 0.95
+            });
+            m.bindPopup(() => popupHtml(x));
+            m.addTo(markerLayer);
+            pts.push([x.coords.lat, x.coords.lng]);
+          });
+          if (nearPos) {
+            userMarker = L.circleMarker([nearPos.lat, nearPos.lng], {
+              radius: 8, color: "#ffffff", weight: 3, fillColor: "#e11d48", fillOpacity: 1
+            }).bindTooltip("You are here").addTo(map);
+            pts.push([nearPos.lat, nearPos.lng]);
+          }
+          if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 17 });
+          else map.setView(TANAUAN, 12);
+          const noPin = matches.filter(w => !w.x.coords).length;
+          mapNote.textContent = (noPin
+            ? noPin + " matching record" + (noPin > 1 ? "s have" : " has") + " no exact pin, so " + (noPin > 1 ? "they are" : "it is") + " not shown. "
+            : "") + "Green: inspected · Yellow: for inspection · Blue: registry.";
+        });
+      }).catch(() => {
+        mapNote.textContent = "The map could not be loaded. Check your connection and try again.";
+      });
+    }
+
+    function setView(v){
+      view = v;
+      listTab.setAttribute("aria-pressed", String(v === "list"));
+      mapTab.setAttribute("aria-pressed", String(v === "map"));
+      runSearch(false);
+    }
+    listTab.addEventListener("click", () => setView("list"));
+    mapTab.addEventListener("click", () => setView("map"));
+
+    function setNear(on){
+      nearBtn.setAttribute("aria-pressed", String(on));
+      if (!on) nearPos = null;
+    }
+    nearBtn.addEventListener("click", () => {
+      if (nearPos) { setNear(false); runSearch(true); return; }
+      if (!navigator.geolocation) { statusBox.textContent = "Location is not supported on this device."; return; }
+      statusBox.textContent = "Getting your location…";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          nearPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          setNear(true);
+          runSearch(true);
+        },
+        () => { statusBox.textContent = "Could not get your location. Allow location access and try again."; },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+      );
+    });
+
+    function mountAd(box, slot){
+      if (!slot || box.dataset.ready) return;
+      box.dataset.ready = "1";
+      box.innerHTML = '<span class="ad-label">Advertisement</span>' +
+        '<ins class="adsbygoogle" style="display:block" data-ad-client="' + esc(AD_CLIENT) + '" data-ad-slot="' + esc(slot) +
+        '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { console.error(e); }
+    }
+    function maybeShowAd(show){
+      const box = $("adResults");
+      if (!AD_SLOT) { box.hidden = true; return; }
+      box.hidden = !show;
+      if (show) mountAd(box, AD_SLOT);
+    }
+    (function initInfoAd(){
+      if (!AD_SLOT_2) return;
+      const box = document.createElement("div");
+      box.className = "ad-slot";
+      document.querySelector(".jc-bottom").appendChild(box);
+      mountAd(box, AD_SLOT_2);
+    })();
+
+    function rebuild(){ DATA = parsed.flat(); }
+
+    async function init(){
+      const enabled = CSVS.map((c, i) => i).filter(i => CSVS[i].enabled);
+      load.pending = enabled.length;
+      runSearch(false);
+
+      const cached = await Promise.all(CSVS.map(c => c.enabled ? cacheGet(c.url) : null));
+      let any = false;
+      cached.forEach((c, i) => {
+        if (c && c.text) {
+          try { texts[i] = c.text; parsed[i] = parseSheet(CSVS[i], c.text); any = true; } catch (e) { console.error(e); }
+        }
+      });
+      if (any) { load.everLoaded = true; rebuild(); runSearch(false); }
+
+      await Promise.allSettled(enabled.map(async i => {
+        const cfg = CSVS[i];
+        try {
+          const r = await fetch(cfg.url);
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const t = await r.text();
+          load.everLoaded = true;
+          if (t !== texts[i]) {
+            texts[i] = t;
+            parsed[i] = parseSheet(cfg, t);
+            cacheSet(cfg.url, { text: t, ts: Date.now() });
+            rebuild();
+          }
+        } catch (err) {
+          console.error("Source failed:", cfg.source, err);
+          if (!texts[i]) load.failed++;
+        } finally {
+          load.pending--;
+          runSearch(false);
+        }
+      }));
+    }
+
+    let debounce;
+    qInput.addEventListener("input", () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => runSearch(true), 250);
+    });
+    qInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") { clearTimeout(debounce); runSearch(true); qInput.blur(); }
+    });
+    searchBtn.addEventListener("click", () => runSearch(true));
+    document.querySelectorAll("#scopeSeg button").forEach(b => b.addEventListener("click", () => {
+      scope = b.dataset.scope;
+      document.querySelectorAll("#scopeSeg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      runSearch(true);
+    }));
+    document.querySelectorAll("#fuelSeg button").forEach(b => b.addEventListener("click", () => {
+      selectedFuel = b.dataset.fuel;
+      document.querySelectorAll("#fuelSeg button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      runSearch(true);
+    }));
+    clearBtn.addEventListener("click", () => {
+      qInput.value = "";
+      selectedFuel = "all";
+      document.querySelectorAll("#fuelSeg button").forEach(o => o.setAttribute("aria-pressed", String(o.dataset.fuel === "all")));
+      setNear(false);
+      runSearch(true);
+      qInput.focus();
+    });
+
+    init();
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  });
+</script>
+<script defer="" src="faq-voice.js?v=16"></script>
+
+</body>
+</html>
