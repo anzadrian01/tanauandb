@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BPLO | Tanauan City</title>
-<meta name="theme-color" content="#123b63">
+<meta name="theme-color" content="#8f1725">
 <meta name="description" content="Business Permits and Licensing Office, Tanauan City. A unified digital workspace for office operations and references.">
 <link rel="icon" href="/logo.webp">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -14,14 +14,14 @@
 <meta name="apple-mobile-web-app-title" content="BPLO Portal">
 <link rel="stylesheet" href="/app-shell.css">
 <style>
-:root{--ink:#17324d;--blue:#123b63;--blue2:#1e5b87;--gold:#c99a43;--paper:#f7f5f0;--line:#ddd9d0;--muted:#667789}
+:root{--ink:#35151a;--blue:#8f1725;--blue2:#b32638;--gold:#c99a43;--paper:#faf6f6;--line:#ead9dc;--muted:#75666a}
 body.bptfo-unified{background:var(--paper)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-body.bptfo-unified .bptfo-top{background:rgba(247,245,240,.94);border-bottom:1px solid rgba(23,50,77,.12)}
-body.bptfo-unified .bptfo-menu-btn{background:transparent;color:var(--ink);box-shadow:none;border:1px solid rgba(23,50,77,.18)}
+body.bptfo-unified .bptfo-top{background:rgba(250,246,246,.96);border-bottom:1px solid rgba(143,23,37,.14)}
+body.bptfo-unified .bptfo-menu-btn{background:transparent;color:var(--ink);box-shadow:none;border:1px solid rgba(143,23,37,.22)}
 body.bptfo-unified .bptfo-menu-btn:hover{background:#fff}
 body.bptfo-unified .bptfo-top .crumb{color:var(--ink)}
 body.bptfo-unified .bptfo-status{background:transparent;color:#667789;padding:0}
-.portal-header{position:fixed;z-index:20;top:0;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1180px)/2));background:rgba(247,245,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,50,77,.12)}
+.portal-header{position:fixed;z-index:20;top:0;left:0;right:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1180px)/2));background:rgba(250,246,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(143,23,37,.14)}
 .portal-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
 .portal-brand img{width:36px;height:36px;object-fit:contain}
 .portal-brand span{display:flex;flex-direction:column;line-height:1.1}
@@ -30,13 +30,13 @@ body.bptfo-unified .bptfo-status{background:transparent;color:#667789;padding:0}
 .portal-signin{display:inline-flex;align-items:center;gap:12px;color:var(--blue);text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:800;border-bottom:1px solid var(--gold);padding:8px 0}
 .portal-signin span{font-size:16px;line-height:1}
 .portal-home{padding:68px 0 0;color:var(--ink)}
-.home-hero{min-height:680px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(18,59,99,.96) 0%,rgba(18,59,99,.88) 47%,rgba(18,59,99,.32) 100%),linear-gradient(135deg,#123b63,#1d668e);color:#fff}
+.home-hero{min-height:680px;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(18,59,99,.96) 0%,rgba(18,59,99,.88) 47%,rgba(18,59,99,.32) 100%),linear-gradient(135deg,#8f1725,#b32638);color:#fff}
 .home-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,rgba(255,255,255,.11),transparent 24%),linear-gradient(120deg,transparent 0 55%,rgba(201,154,67,.14) 55% 56%,transparent 56% 100%)}
 .hero-inner{width:min(1180px,calc(100% - 48px));margin:auto;position:relative;z-index:2}
 .eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800;color:#e7d09e}
 .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
 .hero-inner h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,7vw,88px);font-weight:500;line-height:.98;letter-spacing:-.045em;max-width:760px;margin:24px 0 24px}
-.hero-inner h1 em{font-style:normal;color:#e8c778}
+.hero-inner h1 em{font-style:normal;color:#edc3c8}
 .hero-inner>p{font-size:17px;line-height:1.8;color:#dbe6ee;max-width:650px;margin:0}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .hero-actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
@@ -74,7 +74,7 @@ body.bptfo-unified .bptfo-status{background:transparent;color:#667789;padding:0}
 .cta-inner h2{font-family:Georgia,serif;font-size:clamp(34px,4vw,50px);font-weight:500;margin:0 0 12px}
 .cta-inner p{color:#cbdbe8;line-height:1.7;margin:0;max-width:620px;font-size:14px}
 .cta-link{flex:0 0 auto;color:var(--blue);background:#fff;text-decoration:none;padding:14px 20px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-.home-footer{background:#0d2b47;color:#aebfce;padding:25px max(24px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;line-height:1.5}
+.home-footer{background:#64101b;color:#aebfce;padding:25px max(24px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;line-height:1.5}
 .home-footer strong{color:#fff}
 @media(max-width:850px){.portal-header{padding:0 16px}.portal-brand small{display:none}.portal-brand img{width:32px;height:32px}.portal-home{padding-top:58px}.home-hero{min-height:650px}.hero-inner{width:min(100% - 32px,700px)}.hero-inner h1{font-size:54px}.hero-inner>p{font-size:15px}.hero-mark{width:180px;right:-45px;top:20%;transform:none;opacity:.65}.hero-inner{padding-top:120px}.home-section{width:calc(100% - 32px);padding:72px 0}.intro-grid{grid-template-columns:1fr;gap:40px}.principles{grid-template-columns:1fr}.principle{border-right:0;border-bottom:1px solid var(--line)}.principle:last-child{border-bottom:0}.workflow{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}.cta-inner{width:calc(100% - 32px);padding:65px 0;display:block}.cta-link{display:inline-block;margin-top:28px}}
 @media(max-width:500px){.portal-header{height:58px}.portal-signin{font-size:10px}.portal-home{padding-top:58px}.hero-inner h1{font-size:45px}.hero-mark{width:150px}.hero-inner{padding-top:140px}.detail-row{grid-template-columns:1fr;gap:6px}.workflow{grid-template-columns:1fr}.step{border-right:0!important;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.home-footer{padding:22px 16px}}
@@ -82,16 +82,16 @@ body.bptfo-unified .bptfo-status{background:transparent;color:#667789;padding:0}
 </head>
 <body>
 <header class="portal-header">
-<a class="portal-brand" href="/" aria-label="BPLO Unified Portal"><img src="/logo.webp" alt=""><span><strong>BPLO</strong><small>City Government of Calamba</small></span></a>
+<a class="portal-brand" href="/" aria-label="BPLO Unified Portal"><img src="/logo.webp" alt=""><span><strong>BPLO</strong><small>City Government of Tanauan, Batangas</small></span></a>
 <a class="portal-signin" href="/login/">Sign in <span>→</span></a>
 </header>
 <main class="portal-home">
-<section class="home-hero"><div class="hero-inner"><div class="eyebrow">City Government of Calamba</div><h1>Business permits.<br><em>Made clearer.</em></h1><p>The Business Permits and Licensing Office provides the city’s business permitting and inspection services. This portal brings the office’s digital tools together in one calm, consistent place.</p><div class="hero-actions"><a class="hero-primary" href="/login/">Sign in to workspace</a><a class="hero-secondary" href="#services">Explore the portal</a></div></div><div class="hero-mark" aria-hidden="true"><img src="/logo.webp" alt=""></div></section>
-<section class="home-section"><div class="home-section-head"><div class="eyebrow">About the office</div><h2>A digital front door for BPLO work.</h2><p>The portal is designed around the way the office already works—not around a new system that replaces it.</p></div><div class="intro-grid"><div class="intro-copy"><p>From field inspections and business locations to assessment references and management views, the portal gives each team a clear place to begin—while the systems and data behind the work remain independent.</p></div><div class="intro-details"><div class="detail-row"><strong>Office</strong><span>Business Permits and Licensing Office</span></div><div class="detail-row"><strong>City</strong><span>Tanauan City, Batangas</span></div><div class="detail-row"><strong>Access</strong><span>Staff sign in to a workspace based on their assigned role and responsibilities.</span></div></div></div></section>
+<section class="home-hero"><div class="hero-inner"><div class="eyebrow">City Government of Tanauan, Batangas</div><h1>Business permits.<br><em>Made clearer.</em></h1><p>The Business Permits and Licensing Office provides the city’s business permitting and inspection services. This portal brings Tanauan City's BPLO digital tools together in one accessible workspace.</p><div class="hero-actions"><a class="hero-primary" href="/login/">Sign in to workspace</a><a class="hero-secondary" href="#services">Explore the portal</a></div></div><div class="hero-mark" aria-hidden="true"><img src="/logo.webp" alt=""></div></section>
+<section class="home-section"><div class="home-section-head"><div class="eyebrow">About the office</div><h2>A digital front door for BPLO work.</h2><p>A unified digital workspace for business permitting, inspection coordination, mapping, and office references in Tanauan City.</p></div><div class="intro-grid"><div class="intro-copy"><p>From initial assessment to field inspection and business mapping, the portal supports the day-to-day work of the Tanauan City Business Permits and Licensing Office.</p></div><div class="intro-details"><div class="detail-row"><strong>Office</strong><span>Business Permits and Licensing Office</span></div><div class="detail-row"><strong>City</strong><span>Tanauan City, Batangas</span></div><div class="detail-row"><strong>Access</strong><span>Staff sign in to a workspace based on their assigned role and responsibilities.</span></div></div></div></section>
 <div class="band"><section id="services" class="home-section" style="padding-top:72px;padding-bottom:72px"><div class="home-section-head"><div class="eyebrow">What it brings together</div><h2>Three parts of the same work.</h2></div><div class="principles"><article class="principle"><div class="principle-number">01</div><h3>Field operations</h3><p>Daily inspection assignments, inspector coordination, business locations, and field inspection records.</p></article><article class="principle"><div class="principle-number">02</div><h3>Office references</h3><p>Assessment forms, zonal values, tax codes, procedures, and frequently requested office information.</p></article><article class="principle"><div class="principle-number">03</div><h3>Management</h3><p>Management views and reporting tools that help the office see and coordinate ongoing work.</p></article></div></section></div>
 <section class="home-section"><div class="home-section-head"><div class="eyebrow">A simpler experience</div><h2>From assignment to action.</h2><p>The public entrance stays simple. Once signed in, each staff member sees the tools appropriate to their role, without changing the systems that already support the office.</p></div><div class="workflow"><article class="step"><div class="step-no">01 · SIGN IN</div><h3>Use your account</h3><p>Your credentials identify the staff workspace assigned to you.</p></article><article class="step"><div class="step-no">02 · SEE YOUR TOOLS</div><h3>Open what you need</h3><p>The portal presents only the functions your role is allowed to use.</p></article><article class="step"><div class="step-no">03 · DO THE WORK</div><h3>Continue in the system</h3><p>Use the existing BPLO modules and workflows without changing their backend.</p></article><article class="step"><div class="step-no">04 · MOVE ON</div><h3>Return to your workspace</h3><p>One portal gives you a consistent way to move between authorized tasks.</p></article></div></section>
-<section id="workspace-access" class="home-cta"><div class="cta-inner"><div><h2>Your workspace starts here.</h2><p>Sign in with your BPLO account to access the tools assigned to your role. This entrance will become the single gateway to the office workspace.</p></div><a class="cta-link" href="/login/">Sign in →</a></div></section>
-<footer class="home-footer"><span><strong>Business Permits and Licensing Office</strong><br>City Government of Calamba</span><span>BPLO Unified Portal · <span id="year"></span></span></footer>
+<section id="workspace-access" class="home-cta"><div class="cta-inner"><div><h2>Tanauan BPLO digital workspace.</h2><p>Staff may sign in to access assigned internal tools. Business owners may use the City's e-BPLS portal for online permit applications and renewals.</p></div><a class="cta-link" href="https://eservices.tanauancity.gov.ph" target="_blank" rel="noopener">Open e-BPLS →</a><a class="cta-link" href="/login/">Staff sign in →</a></div></section>
+<footer class="home-footer"><span><strong>Business Permits and Licensing Office</strong><br>City Government of Tanauan, Batangas</span><span>Tanauan City BPLO Portal · <span id="year"></span></span></footer>
 </main>
 <script src="/app-shell.js"></script><script>document.getElementById("year").textContent=new Date().getFullYear();if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js",{scope:"/"}).catch(()=>{}))}</script>
 </body>
