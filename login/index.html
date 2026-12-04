@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sign in | BPTFO Portal</title>
-<meta name="theme-color" content="#123b63">
+<title>Sign in | BPLO Portal</title>
+<meta name="theme-color" content="#8f1725">
 <link rel="icon" href="/logo.webp">
 <link rel="stylesheet" href="/app-shell.css">
 <style>
-:root{--ink:#17324d;--blue:#123b63;--gold:#c99a43;--paper:#f7f5f0;--line:#ddd9d0;--muted:#667789}
+:root{--ink:#35151a;--blue:#8f1725;--gold:#c99a43;--paper:#faf6f6;--line:#ead9dc;--muted:#75666a}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .login-page{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr)}
-.login-brand{position:relative;overflow:hidden;background:linear-gradient(145deg,#0d2b47,#123b63 62%,#1e5b87);color:#fff;padding:54px clamp(32px,7vw,110px);display:flex;flex-direction:column;justify-content:space-between}
+.login-brand{position:relative;overflow:hidden;background:linear-gradient(145deg,#64101b,#8f1725 62%,#b32638);color:#fff;padding:54px clamp(32px,7vw,110px);display:flex;flex-direction:column;justify-content:space-between}
 .login-brand:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-180px;bottom:-180px;box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.018)}
 .brand-top{position:relative;z-index:2;display:flex;align-items:center;gap:13px}
 .brand-top img{width:46px;height:46px;object-fit:contain}
@@ -24,7 +24,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .eyebrow{display:flex;align-items:center;gap:12px;color:#e7d09e;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:800}
 .eyebrow:before{content:"";width:32px;height:1px;background:var(--gold)}
 .brand-message h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,6vw,78px);font-weight:500;line-height:.98;letter-spacing:-.045em;margin:22px 0}
-.brand-message h1 em{font-style:normal;color:#e8c778}
+.brand-message h1 em{font-style:normal;color:#edc3c8}
 .brand-message p{max-width:560px;color:#d4e0e9;line-height:1.8;font-size:15px;margin:0}
 .brand-footer{position:relative;z-index:2;color:#9fb4c6;font-size:10px;line-height:1.6}
 .login-panel{display:flex;align-items:center;justify-content:center;padding:48px 30px}
@@ -40,7 +40,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .password-row input{padding-right:76px}
 .password-toggle{position:absolute;right:10px;top:9px;height:32px;border:0;background:transparent;color:#557087;font-size:10px;font-weight:800;text-transform:uppercase;cursor:pointer}
 .login-submit{width:100%;height:50px;border:0;border-radius:3px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-top:8px}
-.login-submit:hover{background:#0d2f50}
+.login-submit:hover{background:#64101b}
 .login-note{display:flex;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:#778796;line-height:1.6}
 .login-note strong{color:#9a7231}
 .back-link{display:inline-flex;margin-top:24px;color:var(--blue);font-size:11px;font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
@@ -54,21 +54,21 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 <body>
 <main class="login-page">
 <section class="login-brand">
-  <a class="brand-top" href="/" aria-label="Back to BPTFO Portal home">
+  <a class="brand-top" href="/" aria-label="Back to BPLO Portal home">
     <img src="/logo.webp" alt="">
-    <span><strong>BPTFO PORTAL</strong><small>City Government of Tanauan</small></span>
+    <span><strong>BPLO PORTAL</strong><small>City Government of Tanauan</small></span>
   </a>
   <div class="brand-message">
     <div class="eyebrow">Staff workspace</div>
     <h1>Your work.<br><em>Your workspace.</em></h1>
-    <p>Sign in to the BPTFO Portal. Your account will determine the workspace and tools available to you, so each team can focus on the work assigned to its role.</p>
+    <p>Sign in to the BPLO Portal. Your account will determine the workspace and tools available to you, so each team can focus on the work assigned to its role.</p>
   </div>
-  <div class="brand-footer">Business Permits and Tricycle Franchising Office<br>City Government of Tanauan</div>
+  <div class="brand-footer">Business Permits and Licensing Office<br>City Government of Tanauan</div>
 </section>
 
 <section class="login-panel">
   <div class="login-box">
-    <div class="panel-eyebrow">BPTFO account</div>
+    <div class="panel-eyebrow">BPLO account</div>
     <h2>Sign in</h2>
     <p>Use your office credentials to continue to your workspace.</p>
 
@@ -89,7 +89,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
       <button class="login-submit" type="submit">Continue to workspace →</button>
     </form>
 
-    <div class="login-note"><strong>Access</strong><span>Available tools will be based on your assigned BPTFO role. Unauthorized functions will not be presented in your workspace.</span></div>
+    <div class="login-note"><strong>Access</strong><span>Available tools will be based on your assigned BPLO role. Unauthorized functions will not be presented in your workspace.</span></div>
     <a class="back-link" href="/">← Back to portal</a>
   </div>
 </section>
