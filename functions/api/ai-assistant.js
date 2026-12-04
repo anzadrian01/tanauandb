@@ -7,8 +7,8 @@ async function proxyAgent(context, path) {
       headers: {
         "content-type": "application/json",
         "accept": "application/json",
-        "origin": "https://REPLACE_WITH_TANAUAN_PAGES_DOMAIN.pages.dev",
-        "referer": "https://REPLACE_WITH_TANAUAN_PAGES_DOMAIN.pages.dev/"
+        "origin": "https://tanauandb-portal.pages.dev",
+        "referer": "https://tanauandb-portal.pages.dev/"
       },
       body
     });
@@ -38,7 +38,7 @@ export async function onRequestOptions() {
   return new Response(null, {
     status: 204,
     headers: {
-      "access-control-allow-origin": "https://REPLACE_WITH_TANAUAN_PAGES_DOMAIN.pages.dev",
+      "access-control-allow-origin": "https://tanauandb-portal.pages.dev",
       "access-control-allow-methods": "POST, OPTIONS",
       "access-control-allow-headers": "content-type",
       "cache-control": "no-store"
