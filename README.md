@@ -2,7 +2,7 @@
 
 A new unified BPLO system for **Tanauan City, Batangas, Philippines**.
 
-This repository is the destination for the new Tanauan City implementation. The legacy `BPLO-DB-and-Mapping` repository is a read-only reference for recovering workflows and understanding existing integrations; it is not the target for new development.
+This repository is the destination for the new Tanauan City implementation. All new development, configuration, and deployment work is confined to this Tanauan City repository.
 
 ## Project principles
 
@@ -15,7 +15,7 @@ This repository is the destination for the new Tanauan City implementation. The 
 
 ## Audit-first delivery plan
 
-1. Inventory legacy modules, APIs, Apps Script deployments, spreadsheets, and Drive integrations.
+1. Inventory Tanauan-owned modules, APIs, Apps Script deployments, spreadsheets, and Drive integrations.
 2. Inspect the five approved operational spreadsheet exports and map their schemas and relationships.
 3. Define the master data model, access roles, permissions, and audit requirements.
 4. Establish the application architecture and design system.
@@ -43,6 +43,6 @@ Project initialized. Legacy code review and operational data audit are in progre
 
 ## Working baseline (Tanauan copy of the BPLO app)
 
-This repository contains the Tanauan City BPLO portal, with the legacy `BPLO-DB-and-Mapping` repository used only as a read-only structural reference (portal, field inspection map, gas price inspection, boss dashboard, daily dashboard, zonal values, tax code, procedures, FAQs, reference search, JhaimsDroid assistant, initial business assessment).
+This repository contains the Tanauan City BPLO portal and its Tanauan-specific modules (portal, field inspection map, gas price inspection, boss dashboard, daily dashboard, zonal values, tax code, procedures, FAQs, reference search, JhaimsDroid assistant, initial business assessment).
 
-No Calamba business records or city-specific rates are approved for use in Tanauan. Operational data sources and credentials must be configured from Tanauan-owned workbooks and services only. Reference datasets (zonal values and revenue-code entries) must be populated from current Tanauan City source documents before being treated as authoritative. See `SETUP-TANAUAN.md`.
+No non-Tanauan business records or city-specific rates are approved for use in Tanauan. Operational data sources and credentials must be configured from Tanauan-owned workbooks and services only. Reference datasets (zonal values and revenue-code entries) must be populated from current Tanauan City source documents before being treated as authoritative. See `SETUP-TANAUAN.md`.
