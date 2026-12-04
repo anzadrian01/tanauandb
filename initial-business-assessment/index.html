@@ -3,24 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Initial Business Assessment | BPTFO</title>
+<meta name="theme-color" content="#8f1725">
+<title>Initial Business Assessment | Tanauan City</title>
 <link rel="stylesheet" href="/app-shell.css">
 <style>
-:root{--paper:#f7f5f0}
+:root{--paper:#f7f3f2;--red:#8f1725;--red-dark:#64101b;--red-soft:#f8e9eb}
 body{background:var(--paper)!important}
-.assessment-page{min-height:100vh;margin:0!important;padding:68px 0 70px!important;background:var(--paper)}
-.assessment-frame{width:min(1120px,calc(100% - 48px));margin:0 auto;min-height:760px;background:#fff;box-shadow:0 14px 45px rgba(23,50,77,.08);overflow:hidden}
-.assessment-frame iframe{display:block;width:100%;height:calc(100vh - 90px);min-height:760px;border:0;background:#fff}
+.assessment-page{min-height:100vh;margin:0!important;padding:78px 0 70px!important;background:linear-gradient(180deg,#8f1725 0,#8f1725 210px,var(--paper) 210px)}
+.assessment-frame{width:min(1120px,calc(100% - 48px));margin:0 auto;min-height:760px;background:#fff;border:1px solid rgba(143,23,37,.12);border-radius:16px;box-shadow:0 16px 48px rgba(80,15,25,.13);overflow:hidden}
+.assessment-brand{display:flex;align-items:center;gap:16px;padding:22px 30px;background:#fff;border-bottom:4px solid var(--red)}
+.assessment-brand img{width:68px;height:68px;object-fit:contain;flex:0 0 auto}
+.assessment-brand-copy{min-width:0}
+.assessment-brand-copy .eyebrow{margin:0 0 4px;color:var(--red);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.assessment-brand-copy h1{margin:0;color:#292326;font-size:clamp(19px,2.5vw,27px);line-height:1.2;font-weight:800}
+.assessment-brand-copy p{margin:5px 0 0;color:#75686b;font-size:13px}
+.assessment-frame iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:760px;border:0;background:#fff}
 @media(max-width:820px){
- .assessment-page{padding:68px 0 32px!important}
- .assessment-frame{width:100%;min-height:calc(100vh - 68px);box-shadow:none}
- .assessment-frame iframe{height:calc(100vh - 68px);min-height:720px}
+ .assessment-page{padding:76px 0 28px!important;background:linear-gradient(180deg,#8f1725 0,#8f1725 175px,var(--paper) 175px)}
+ .assessment-frame{width:100%;min-height:calc(100vh - 68px);border-radius:0;box-shadow:none}
+ .assessment-brand{padding:16px 18px;gap:12px}
+ .assessment-brand img{width:54px;height:54px}
+ .assessment-brand-copy p{font-size:12px}
+ .assessment-frame iframe{height:calc(100vh - 160px);min-height:720px}
 }
 </style>
 </head>
 <body>
 <main class="assessment-page">
 <section class="assessment-frame">
+<header class="assessment-brand">
+<img src="/logo.webp" alt="Tanauan City logo">
+<div class="assessment-brand-copy">
+<p class="eyebrow">City Government of Tanauan</p>
+<h1>Initial Business Assessment</h1>
+<p>Business Permits and Tourism Facilitation Office</p>
+</div>
+</header>
 <iframe src="REPLACE_WITH_TANAUAN_ASSESSMENT_FORM_URL" title="Initial Business Assessment Form" allow="camera; microphone; geolocation"></iframe>
 </section>
 </main>
